@@ -1,0 +1,24 @@
+# No Symmetric Convex Body with Parallel Box or Ellipsoid Sections Centered on a Line Beats the Cube's Isotropic Constant
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-27)  
+**Permanent record:** https://mathpreprints.org/WGMJR.PRZQR  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25675608  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25675607
+
+## Abstract
+
+The sharp slicing conjecture states that no origin-symmetric convex body has a larger isotropic constant than the cube, that is, L_K ≤ 1/√12. We prove this bound for every origin-symmetric convex body K of dimension at least two whose sections perpendicular to one fixed axis are parallelepipeds with centers on one line. Equality holds exactly when K is a parallelepiped. If the sections are ellipsoids with centers on one line, then L_K is at most the isotropic constant of the cylinder of the same dimension over a Euclidean ball, even when the principal axes vary. Both bounds have entropy forms, which allow an even log-concave weight along the axis that is positive over the interior of the body. For sections that are parallelepipeds the entropy gap also controls the shape: the total variation distance to the set of uniform laws on centered parallelepipeds is at most an absolute constant times the gap, in every dimension. This remains true when the centers leave the line, as long as in common edge coordinates their second derivatives, as measures, are in absolute value at most a small absolute fraction of those of the half-widths. The proof compares a matrix of conditional second moments with its averages over the tails of the axis. For the uniform law and arbitrary motions of the centers that keep the body convex and symmetric, we prove the sharp bound when the half-widths of the parallelepipeds are constant up to a common distance from the middle and affine beyond it. A separate formula for Minkowski sums along a common line proves it for sums of symmetric planar convex bodies joined along a tree, again with equality exactly for parallelepipeds. The proof is computer-assisted: the signs of finitely many integer coefficients of explicit polynomials are checked by exact multiplication, as specified in full. The conjecture and its entropy form remain open in general.
+
+## Contents
+
+- `paper/parallel_box_ellipsoid_sections_slicing_v1.pdf`: the paper (v1, 22 pages).
+- `paper/parallel_box_ellipsoid_sections_slicing_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

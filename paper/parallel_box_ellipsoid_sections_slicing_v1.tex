@@ -1,0 +1,1460 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={No Symmetric Convex Body with Parallel Box or Ellipsoid Sections Centered on a Line Beats the Cube's Isotropic Constant},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\TV}{TV}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Sharp slicing for parallel box or ellipsoid sections]{No Symmetric Convex Body with Parallel Box or Ellipsoid Sections Centered on a Line Beats the Cube's Isotropic Constant}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 52A40, 60E15, 94A17}
+\keywords{slicing problem, isotropic constant, convex bodies, parallel sections, parallelepipeds, ellipsoids, zonotopes, Minkowski sums, stability, log-concave measures, differential entropy}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25675608}{December 27, 2026, 04:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WGMJR.PRZQR}{mathpreprints.org/WGMJR.PRZQR}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The sharp slicing conjecture states that no origin-symmetric convex body has a larger isotropic constant than the cube, that is, $L_K\le1/\sqrt{12}$. We prove this bound for every origin-symmetric convex body $K$ of dimension at least two whose sections perpendicular to one fixed axis are parallelepipeds with centers on one line. Equality holds exactly when $K$ is a parallelepiped. If the sections are ellipsoids with centers on one line, then $L_K$ is at most the isotropic constant of the cylinder of the same dimension over a Euclidean ball, even when the principal axes vary.
+Both bounds have entropy forms, which allow an even log-concave weight along the axis that is positive over the interior of the body. For sections that are parallelepipeds the entropy gap also controls the shape: the total variation distance to the set of uniform laws on centered parallelepipeds is at most an absolute constant times the gap, in every dimension. This remains true when the centers leave the line, as long as in common edge coordinates their second derivatives, as measures, are in absolute value at most a small absolute fraction of those of the half-widths. The proof compares a matrix of conditional second moments with its averages over the tails of the axis.
+For the uniform law and arbitrary motions of the centers that keep the body convex and symmetric, we prove the sharp bound when the half-widths of the parallelepipeds are constant up to a common distance from the middle and affine beyond it. A separate formula for Minkowski sums along a common line proves it for sums of symmetric planar convex bodies joined along a tree, again with equality exactly for parallelepipeds. The proof is computer-assisted: the signs of finitely many integer coefficients of explicit polynomials are checked by exact multiplication, as specified in full. The conjecture and its entropy form remain open in general.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WGMJR.PRZQR}{mathpreprints.org/WGMJR.PRZQR} and \href{https://github.com/david44hello/paper_parallel_box_ellipsoid_sections_slicing/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 04:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25675608}{doi:10.5281/zenodo.25675608} (latest \href{https://doi.org/10.5281/zenodo.25675607}{25675607}) \textperiodcentered{} \href{https://github.com/david44hello/paper_parallel_box_ellipsoid_sections_slicing/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+For a convex body $K\subset\R^n$, that is, a compact convex set with nonempty interior, write $|K|$ for its volume, $U_K$ for the uniform probability on $K$, and $\Cov(U_K)$ for the covariance matrix of a random point with this law. The isotropic constant of $K$ is
+\[
+ L_K=\left(\frac{\det\Cov(U_K)}{|K|^2}\right)^{1/(2n)} .
+\]
+It does not change under invertible affine maps, and for the cube it equals $1/\sqrt{12}$. The sharp slicing conjecture for symmetric bodies states that no origin-symmetric convex body has a larger isotropic constant than the cube, that is, $L_K\le1/\sqrt{12}$ whenever $K=-K$, see Fradelizi and Mar\'in Sola \cite[Conjecture~1]{FMS}.
+
+We prove this bound for bodies whose parallel sections are parallelepipeds or ellipsoids with centers on one line. Let $\mathbb B_d$ be the Euclidean unit ball in $\R^d$.
+
+\begin{theorem}\label{th:main}
+Let $d\ge1$ and let $K\subset\R\times\R^d$ be an origin-symmetric convex body. Let $[-L,L]$ be its projection to the first coordinate, and for $|x|<L$ let $K_x=\{y\in\R^d:(x,y)\in K\}$ be its section at $x$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Suppose that $K_x$ is a parallelepiped for almost every $x$ and that the centers $(x,c(x))$ of these sections lie on one line in $\R\times\R^d$. Then $L_K\le1/\sqrt{12}$, with equality exactly when $K$ is a parallelepiped.
+\item Suppose that $K_x$ is an ellipsoid for every $x$ and that the centers $(x,c(x))$ of these sections lie on one line in $\R\times\R^d$. Then $L_K\le L_{[-1,1]\times\mathbb B_d}$, with equality exactly when $K$ is a linear image of the cylinder $[-1,1]\times\mathbb B_d$. For $d\ge2$ the right side is smaller than $1/\sqrt{12}$.
+\end{enumerate}
+\end{theorem}
+
+The principal axes of the ellipsoids may turn with $x$. The edges of the parallelepipeds may have any directions, but convexity forces these directions to be the same for all $x$ (Lemma~\ref{lem:edges}).
+
+The conjecture has an entropy form. For a random vector $Z$ in $\R^n$ with density $f$, finite differential entropy $\mathcal H(Z)=-\int f\log f$ and finite positive definite covariance, we define the gap
+\[
+ G(Z)=2\mathcal H(Z)-n\log 12-\log\det\Cov Z,
+\]
+with natural logarithms. It is invariant under invertible affine maps. For a convex body we write
+\[
+ G(K)=G(U_K)=-2n\log(\sqrt{12}\,L_K),
+\]
+so $L_K\le1/\sqrt{12}$ means $G(K)\ge0$, and parallelepipeds have gap zero. Theorem~\ref{th:main} is the case $V=0$ of Corollary~\ref{cor:parallel} and Proposition~\ref{prop:ellipsoids} below. For part (b) note that an independent uniform interval does not change the gap, so $G([-1,1]\times\mathbb B_d)=G(\mathbb B_d)$, and that sections which are constant after a linear shear describe a linear image of the cylinder. For $d=1$ the cylinder is a square. The entropy form states that $G(Z)\ge0$ for every even log-concave density \cite[Conjecture~4(ii)]{FMS}. In these terms we prove the following.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Weights along the axis.} Under the hypotheses of Theorem~\ref{th:main}, give $K$ the density proportional to $e^{-V(|x|)}$, where $V$ is real, convex and nondecreasing on $[0,L)$. The gap of this law is then at least zero in (a) and at least $G(\mathbb B_d)$ in (b). Equality holds exactly when $V$ is constant and $K$ is an equality case of the corresponding part (Corollary~\ref{cor:parallel} and Proposition~\ref{prop:ellipsoids}).
+\item \emph{Stability.} In the case of parallelepipeds with centers on one line, the total variation distance from this law to the set of uniform laws on centered parallelepipeds is at most an absolute constant times the gap, in every dimension. The estimate remains true when the centers leave the line, as long as in the common edge coordinates their second derivatives, as measures, are in absolute value at most a small absolute fraction of those of the half-widths (Theorem~\ref{th:stability}).
+\item \emph{A common bend.} Let the half-widths of the parallelepipeds be constant up to a common distance from the middle and affine beyond it. For uniform laws we then prove $G(K)\ge0$ for every motion of the centers that is compatible with convexity and symmetry, with equality exactly for parallelepipeds (Theorem~\ref{th:bend}).
+\item \emph{Sums along a line.} When symmetric convex bodies lie in spaces that share one line and are otherwise independent, we bound the gap of their Minkowski sum from below by the sum of the gaps of the summands, each enlarged along this line (Theorem~\ref{th:linesums}). Together with the planar case this gives $G\ge0$, with equality exactly for parallelepipeds, for sums of symmetric planar convex bodies joined along a tree (Theorem~\ref{th:trees}).
+\end{itemize}
+
+\paragraph{An example.}
+For an origin-symmetric body, centers on one line can be brought to zero by a shear. For example, let
+\[
+ K=\{(x,y): |x|\le L,\quad |y_i|\le f_i(|x|),\quad 1\le i\le d\},
+\]
+with finite $L>0$ and nonnegative continuous concave nonincreasing half-widths $f_i$, positive at zero. Each width may vary independently. The only equality cases have all widths constant, or exactly one decreasing linearly to zero with the others constant. In the latter case two of the coordinates form a planar diamond. We prove that if the interior parallel sections of one convex body over an interval are parallelepipeds, they have common edge directions (Lemma~\ref{lem:edges}). Thus in the centered case this example covers the entire class up to linear maps.
+
+\paragraph{Method.}
+The main tool is Theorem~\ref{th:profile}. Its hypotheses involve a density on a half-line or interval, the slope of a matrix relative to the density, and comparisons with conditional averages. Two coupled differential inequalities reduce the claim to a scalar inequality on three triangles. The matrices at different points need not commute. Proposition~\ref{prop:radial} gives a sufficient condition in terms of concave radii, and Section~\ref{sec:geometry} applies these results to geometric sections and to conditional laws. The constant in Theorem~\ref{th:stability} is uniform in the dimension and in the locations of changes of slope. Section~\ref{sec:linesums} uses a different idea, an exact formula for the sum of independent chords along a common line.
+
+Two steps are computer-assisted. They check that all nonzero coefficients of explicitly given integer polynomials are positive, by exact integer multiplication: 351 coefficients in the proof of Lemma~\ref{lem:cubic} and 9873 in Section~\ref{sec:polynomials}. Both checks are specified there in full, so that a reader can repeat them.
+
+\paragraph{What was known, and what this paper adds.}
+In dimension two the bound $L_K\le1/\sqrt{12}$ is known for all origin-symmetric convex bodies. Fradelizi and Mar\'in Sola \cite[p.~4]{FMS} credit it to Bisztriczky and B\"or\"oczky \cite{BB}. It also follows from Meckes \cite[Corollary~2.10(1)]{Meckes}. We include a proof with the equality case and a quantitative bound (Lemma~\ref{lem:plane}). Its vertex slide follows \cite[Theorem~2.9]{Meckes}, and for the quantitative part we adapt the gauge normalization and radial comparison of \cite[\S\S2--4]{Local} to the plane. In dimension one the entropy inequality and its equality case are due to Madiman, Nayar and Tkocz \cite[Theorem~1, $p=2$]{MNT}, and Theorem~\ref{th:boxes} contains them.
+
+Kipp \cite[Proposition~6.1]{Kipp} proved the sharp bound, with equality only for parallelepipeds, for zonotopes in $\R^d$ with at most $d+1$ generators. We give another proof and go farther: Theorem~\ref{th:trees} treats arbitrary symmetric planar convex bodies joined along a tree, and these sums include zonotopes with arbitrarily many generators in every dimension $d\ge2$. For general zonotopes, Section~\ref{sec:zonotopes} gives a reduction: if the generators split into two parts whose spans are proper subspaces meeting in a line, it suffices to know the bound with its equality case for two zonotopes of smaller dimension, each obtained from one part by adding a segment in that line.
+
+In earlier papers we proved the sharp bound for all origin-symmetric convex bodies in dimension $n\ge2$ within Banach--Mazur distance $1+10^{-6}/n$ from the cube, with no condition on their sections \cite{Local}, and for central sections of the cube that are nearly parallel to every edge \cite{GoelC}. Here the body may be far from the cube, and the condition concerns only its parallel sections or the way in which it is put together from smaller bodies. In \cite{Goel} we proved that the conjecture and its entropy form are equivalent when each is stated in all dimensions together with its equality cases. The proofs below do not use the results of these three papers. Both conjectures remain open in general.
+
+\section{A covariance inequality along a line}\label{sec:profile}
+
+Let $0<L\le\infty$. Take a positive function $h$, a real function $V$, and a positive definite symmetric matrix $M$ of order $d\ge1$, all locally absolutely continuous on $[0,L)$. Assume
+\[
+ \int_0^L h(t)(1+|V(t)|+\tr M(t))\,dt<\infty.
+\]
+We use the conditional averages and time parameter
+\[
+ p(x)=\int_x^L h(t)\,dt,\qquad
+ \E_x F=\frac1{p(x)}\int_x^L h(t)F(t)\,dt,\qquad
+ z(x)=\frac{p(x)}{h(x)},\qquad
+ \tau=\log\frac{p(0)}{p(x)}.
+\]
+Thus $\tau$ runs from zero to infinity and a dot denotes $d/d\tau=z\,d/dx$. Put
+\begin{equation}\label{eq:slopes}
+ \begin{aligned}
+ A&=\E_x M,& a&=-(\log h)^{\cdot},& B&=-\tfrac12 M^{-1/2}\dot M M^{-1/2},\\
+ D&=2\log h+2V-\log\det M,&&&
+ D_*&=2\log h+2\E_x V-\log\det M.
+ \end{aligned}
+\end{equation}
+Unaveraged functions on the right are evaluated at $x$. We use $\succeq$ for the order on symmetric matrices given by positive semidefiniteness.
+
+\begin{theorem}\label{th:profile}
+Let $L$, $h$, $V$ and $M$ be as above, with the notation \eqref{eq:slopes}. Assume
+\begin{equation}\label{eq:conditions}
+ M\succeq A,\qquad D\ge0,\qquad D_*\ge0,\qquad \tr(B^2)\le a(1-a),
+\end{equation}
+where the last condition holds almost everywhere. Then
+\begin{equation}\label{eq:profile}
+ 3(\E_0 t^2)\det(\E_0 M)\le p(0)^2 e^{2\E_0 V}.
+\end{equation}
+Equality holds precisely when $L$ is finite, $V$ is constant, $D$ vanishes identically and, up to one fixed congruence $M\mapsto C^\top MC$ with an invertible matrix $C$, $M$ is constant or
+\[
+ M(x)=\operatorname{diag}((1-x/L)^2,1,\ldots,1).
+\]
+\end{theorem}
+
+Under the congruence $M\mapsto C^\top M C$ multiply $h$ by $|\det C|$. The hypotheses and conclusion are unchanged since $\tr(B^2)=\tr((M^{-1}\dot M)^2)/4$. When $V$ is nondecreasing, $D_*\ge D$. The two quantities play different roles even then. The average in $D_*$ permits differentiating the entropy term without using the derivative of $V$.
+
+For the geometric interpretation, take a uniform law on a symmetric body with sections of volume $h(|x|)$ over the first coordinate $x$. Suppose the section centroids are linear in $x$ and subtract this linear function by a shear. Use $V=0$ and let $M$ be twelve times the section covariance. Then $D=D_*$ is the logarithmic gap of the individual section. The volume of the whole body is $2p(0)$ and its covariance has blocks $\E_0 t^2$ and $\E_0 M/12$. Thus \eqref{eq:profile} is precisely the desired inequality for the whole body. The tail and derivative assumptions in \eqref{eq:conditions} are additional restrictions.
+
+\subsection{The scalar inequality}
+
+\begin{lemma}\label{lem:cubic}
+For $0\le\xi\le2$ and $0\le\lambda\le\min(1,\xi)$, put
+$F=(1+\lambda)^{\xi/\lambda}$ with value $e^\xi$ at $\lambda=0$. Then
+\begin{equation}\label{eq:cubic}
+ \frac6F+\frac{\xi-1+\sqrt{(\xi-1)^2+4\xi\lambda}}2
+ \le 6-4\xi+\xi^2+\xi\lambda .
+\end{equation}
+Equality occurs only at $(\xi,\lambda)=(0,0),(1,1)$ and holds at both.
+\end{lemma}
+\begin{proof}
+Put $y=\xi-\lambda$, $b=2y/(2+\lambda)$. Expanding $\log(1+\lambda)$ in odd powers of $\lambda/(2+\lambda)$ gives
+\[
+ F\ge F_0=(1+\lambda)
+ \left(1+b+\frac{b^2}2+\frac{b^3}6+
+             \frac{2y\lambda^2}{3(2+\lambda)^3}\right),
+\]
+strictly if $y>0$. Indeed take the first two terms in the expansion for $y\log(1+\lambda)/\lambda$ and retain the second only in the linear term of the exponential series.
+
+Set $T=6-4\xi+\xi^2+\xi\lambda-6/F_0$. We verify $T\ge0$ and $T(T-\xi+1)\ge\xi\lambda$ by polynomial expansion. For $u,v\ge0$ take $m=1+u+v$, $(\lambda,\xi)=(l,n)/m$ and use the three pairs
+\[
+ (l,n)=(u,u+v),\quad(1,m+u),\quad(1+v,m+u+v).
+\]
+By closure these cover the triangle below $\xi=1$ and the two halves of the upper square cut by $\xi+\lambda=2$. Write
+\[
+ \begin{aligned}
+ e&=2m+l,\qquad w=n-l,\qquad Y=3e^3+6we^2+6w^2e+4w^3+2wl^2,\\
+ C&=m(m+l)Y,\qquad A=(6m^2-4nm+n^2+nl)(m+l)Y-18m^3e^3,\\
+ B&=A(A-(n-m)C)-nl C^2 .
+ \end{aligned}
+\]
+Then $F_0=(m+l)Y/(3me^3)$, $T=A/(mC)$, and $T(T-\xi+1)-\xi\lambda=B/(mC)^2$. On multiplication in $u,v$, the coefficients of $A$ and $B$ are all nonnegative. For clarity the counts of positive coefficients at total degrees at most six and twelve, respectively, are
+\[
+\begin{array}{c|rr}
+ (l,n)& A&B\\\hline
+ (u,u+v)&27&88\\
+ (1,m+u)&28&90\\
+ (1+v,m+u+v)&28&90 .
+\end{array}
+\]
+These small integer checks can be made by forming the coefficient array of each product $PQ$ in the displays using
+$\sum_{r=0}^i\sum_{s=0}^j P_{rs}Q_{i-r,j-s}$ at index $(i,j)$, starting with the constant and linear arrays.
+
+For $\xi\lambda>0$, the positive root of the quadratic is the second term on the left of \eqref{eq:cubic}. Continuity covers $\lambda=0$. On $0<\lambda=\xi<1$ bound that root by $2\xi^2/(1+\xi)$ using the tangent in $\lambda$ at one. Subtracting this upper bound from $T$ gives $2\xi(1-\xi)^2/(1+\xi)>0$. This proves the equality statement.
+\end{proof}
+
+\subsection{Moment ratios}
+
+We now prove Theorem~\ref{th:profile}. Write
+\[
+ r=\frac{\E_x(t-x)}z,\quad q=\frac{\E_x[(t-x)^2]}{z^2},\quad
+ P=\frac{h^2 e^{2\E_x V}}{\det A},\qquad J=\frac{\det M}{\det A}.
+\]
+By \eqref{eq:conditions}, $0\le a\le1$ and $\dot z=(a-1)z$. In the conditional law at $x$ the future elapsed time $s=\log(p(x)/p(t))$ is standard exponential. The increment $t-x$ equals $\int_0^s z(\tau+w)\,dw\le s z(\tau)$, where we identify quantities with their functions of time. Thus $r\le1$ and $q\le2$. Also $\|B\|_{\rm op}\le1/2$, whence $\dot M\succeq-M$. In the same time coordinates,
+\[
+ M(\tau+s)\succeq e^{-s}M(\tau),\qquad A\succeq\tfrac12 M
+\]
+by integration first in time, then against the exponential law.
+
+The eigenvalues of $A^{-1/2} M A^{-1/2}$ can therefore be written as $1+\delta_i$ with $0\le\delta_i\le1$. Put
+\[
+ \eta=\sum_i\delta_i,\quad \sigma=\sum_i\delta_i^2,\quad
+ \Xi=\eta-\log J,\quad \xi=\eta+D_*.
+\]
+In particular $\log P=\xi-\Xi$. At each point choose a matrix $T$ with $T^\top M T=I$ and $T^\top A T=\operatorname{diag}((1+\delta_i)^{-1})$. The quantities $\alpha_i=-(T^\top\dot M T)_{ii}/2$ are diagonal entries of $B$ in an orthonormal basis, so $\sum_i\alpha_i^2\le a(1-a)$. They can have either sign.
+
+The derivative of $\E_x g(t)$ in time for a fixed test is $\E_x g(t)-g(x)$. We obtain
+\begin{equation}\label{eq:motion}
+ \begin{aligned}
+ \dot r&=(2-a)r-1,&\dot q&=(3-2a)q-2r,& \dot A&=A-M,\\
+ \dot\Xi&=\sigma-2\sum_i\delta_i\alpha_i,&
+ (\log P)^\cdot&=\xi-2a-D,& \dot\xi&=\xi-2a-D+\dot\Xi.
+ \end{aligned}
+\end{equation}
+Indeed $\eta=\tr(A^{-1}M)-d$. Differentiating before using the basis $T$ gives $\dot\eta=\eta+\sigma-2\sum_i(1+\delta_i)\alpha_i$ and $(\log J)^\cdot=\eta-2\sum_i\alpha_i$. For $P$ the term from $2\E_x V$ is $D_*-D$. No differentiation of eigenvectors is needed.
+
+\subsection{Two global bounds}
+
+First $0\le\Xi\le\sigma/2$ by the scalar logarithm inequalities, and $\dot\Xi\ge\sigma-\sqrt{\sigma}$ by Cauchy. If $\Xi$ ever exceeded $1/2$, it would increase thereafter at a rate bounded below by a positive constant. This contradicts $\Xi\le d$.
+
+We claim
+\begin{equation}\label{eq:global}
+ 6r e^\Xi\le29/4,\qquad 3q e^\Xi\le29/4<e^2 .
+\end{equation}
+To prove this, Cauchy applied to the unit vector $(2a-1,2\sqrt{a(1-a)})$ gives
+\[
+ \begin{aligned}
+ 2-a+\dot\Xi&\ge\tfrac32+\sigma-\tfrac12\sqrt{1+4\sigma}
+          \ge\tfrac32+2\Xi-\tfrac12\sqrt{1+8\Xi},\\
+ 3-2a+\dot\Xi&\ge 2+\sigma-\sqrt{1+\sigma}\ge1.
+ \end{aligned}
+\]
+For $0\le w\le1/2$, put $v=\sqrt{1+8w}$. The ratio
+\[
+ e^{-w}\left(\tfrac32+2w-\tfrac12\sqrt{1+8w}\right)
+ =e^{(1-v^2)/8}\left(1+(v-1)^2/4\right)
+\]
+decreases. Its derivative in $v$ has the sign of $4v-8-v(v-1)^2$, negative on $[1,2]$ and also on $[2,\sqrt5]$ since $4\sqrt5-8<2$. At $w=1/2$ the ratio is $(5-\sqrt5)/(2\sqrt e)>24/29$, using $\sqrt e<1.65$ and $\sqrt5<2.24$.
+
+For bounded $F$ with $\dot F=cF-b$ and $c\ge1$, integration from the given time to infinity gives
+\[
+ F(t)=\int_t^\infty e^{-\int_t^s c(v)\,dv} b(s)\,ds
+\]
+when the functions are locally integrable and $F$ locally absolutely continuous. In particular $F\le C$ if $b\le Cc$. Apply this first to $6r e^\Xi$ with $c=2-a+\dot\Xi$, $b=6e^\Xi$. The ratio estimate gives $b\le(29/4)c$. Next use $F=3q e^\Xi$ with $c=3-2a+\dot\Xi$, $b=6r e^\Xi$. Both functions are bounded by the preceding estimates, proving \eqref{eq:global}.
+
+\subsection{The two differences and rigidity}
+
+Let $U=P-3q$ and $W=(3-\xi)P-6r$. By \eqref{eq:global} we have $U>0$ whenever $\xi\ge2$, and $W>0$ at $\xi=2$. On the part where $\xi\le2$, define
+\[
+ \mathcal K=6-4\xi+\xi^2+\sigma+(1-\xi)a-2\sum_i\delta_i\alpha_i-6/P.
+\]
+Then \eqref{eq:motion} gives exactly
+\begin{equation}\label{eq:forcing}
+ \begin{aligned}
+ \dot U-(3-2a)U&=-W-DP,\\
+ \dot W-(2-a)W&=-P[\mathcal K+(2-\xi)D].
+ \end{aligned}
+\end{equation}
+We show $\mathcal K\ge0$, strictly unless $(\xi,\sigma)=(0,0)$ or $(1,1)$. At $\xi=0$ this follows directly from $P=1$ and $\mathcal K=a$. Otherwise put $\lambda=\sigma/\xi\le\min(1,\xi)$. The function $\log(1+b)/b=\int_0^1(1+tb)^{-1}dt$ is convex for $b\ge0$. Jensen with weights $\delta_i/\xi$ at $\delta_i$ and weight $D_*/\xi$ at zero yields
+\[
+ P=e^{D_*}\prod_i(1+\delta_i)\ge (1+\lambda)^{\xi/\lambda}
+\]
+with the exponential convention from Lemma~\ref{lem:cubic}. Also
+\[
+ (\xi-1)a+2\sum_i\delta_i\alpha_i
+ \le(\xi-1)a+2\sqrt{\sigma a(1-a)}
+ \le\frac{\xi-1+\sqrt{(\xi-1)^2+4\sigma}}2
+\]
+by Cauchy as above. Lemma~\ref{lem:cubic} gives the claim, also at $\xi=2$ by the same argument.
+
+From any starting time with $\xi<2$, integrate \eqref{eq:forcing} backwards, first for $W$ and then for $U$, using the next time $\xi=2$ as terminal point. Both terminal values are strictly positive. If there is no such time, use the integral to infinity, since both rates are at least one and $P\le e^\xi\le e^2$ keeps both differences bounded. Thus $U\ge0$ and the required inequality follows at zero.
+
+Equality at zero precludes any crossing. Positivity of the integration kernels forces $D=0$ and $\mathcal K=0$ almost everywhere. By continuity of $D,\xi,\sigma$ either $\xi=0$ identically or $\xi=\sigma=1$ identically, and in both cases $D_*=D=0$. Thus $\E_x V=V(x)$ and $V$ is constant by differentiation. If $\xi=0$ then $A=M$ and $\dot A=0$, giving the constant case with $L<\infty$ by integrability.
+
+Otherwise a single $\delta_i$ equals one at each point. Normalize $M(0)=I$ and choose a unit vector $b$ with $b^\top A(0)b=1/2$. Equality in the exponential average giving $A(0)\succeq I/2$ forces $b^\top M(\tau)b=e^{-\tau}$ everywhere. In particular the positive semidefinite matrix $M(\tau)-e^{-\tau}I$ annihilates $b$. Hence $M^{1/2} b$ is an eigenvector of $B$ of eigenvalue $1/2$ almost everywhere. By \eqref{eq:conditions}, $a=1/2$ and $B$ vanishes on its orthogonal complement. Therefore
+\[
+ \dot M=-Mbb^\top M/(b^\top M b),\qquad M(\tau)b=e^{-\tau}b,\qquad
+ M(\tau)=I+(e^{-\tau}-1)bb^\top .
+\]
+Since $\dot z=-z/2$, $L=2z(0)$ and $e^{-\tau}=(1-x/L)^2$. Both equality cases follow conversely by integrating the constant or the linear width, proving Theorem~\ref{th:profile}.
+
+\begin{remark}
+The matrix comparison with the tail cannot simply be dropped. Let $0\le x<2$, $s=1-x/2$, $h=s$, $V=0$, $M=\operatorname{diag}(s^{-1},s,s,s)$. Then $p=s^2$, $D=D_*=0$, $a=1/2$ and $B$ has diagonal entries $(-1,1,1,1)/4$, so the slope bound holds with equality. But $3\E_0 t^2=2$ and $\det A(0)=2(2/3)^3=16/27$, contradicting \eqref{eq:profile} without $M\succeq A$. The other tail condition $D_*\ge0$ also matters. For $0\le x<1$ take $h=(1-x)^{1/4}$, scalar $M=1-x$ and $V=\frac14\log(1-x)$. Here $M\ge A$, $D=0$, $a=1/5$ and $B=2/5$, but $D_*=-2/5$. The two sides of \eqref{eq:profile} are $160/351$ and $(16/25)e^{-2/5}$ respectively, in decreasing order. These examples concern the hypotheses of Theorem~\ref{th:profile} for general $h$, $V$ and $M$.
+\end{remark}
+
+\section{Concave radii}\label{sec:radii}
+
+\begin{proposition}\label{prop:radial}
+Let $0<L\le\infty$, and let $V$ be a real function and $M$ a positive definite symmetric matrix of order $d\ge1$, both locally absolutely continuous on $[0,L)$. Set $h=e^{-V}\sqrt{\det M}$ and assume the integrability condition at the beginning of Section~\ref{sec:profile}. Suppose $V$ is convex and nondecreasing and for every fixed nonzero vector $b$ the function
+\[
+ x\longmapsto (b^\top M(x)^{-1}b)^{-1/2}
+\]
+is concave and nonincreasing. Then \eqref{eq:conditions} holds. In particular \eqref{eq:profile} and its equality classification apply.
+\end{proposition}
+\begin{proof}
+The matrix $M$ is nonincreasing in the positive semidefinite order, hence $M\succeq A$. Also $D=0$ and $D_*\ge0$. At a differentiability point $x$ of $M$ and $V$, put
+\[
+ J(u)=M(x)^{-1/2}M(x+zu)M(x)^{-1/2},\qquad 0\le u<(L-x)/z .
+\]
+The radii of $J$ have the same concavity, $J(0)=I$, $J'(0)=-2B$. Let $\lambda_1\ge\cdots\ge\lambda_d\ge0$ be the eigenvalues of $B$. For each unit vector $b$ the tangent inequality gives
+\[
+ (b^\top J(u)^{-1}b)^{-1/2}\le1-u b^\top B b.
+\]
+On the span of the first $j$ eigenvectors of $B$ the right side is at most $1-u\lambda_j$, necessarily positive. Thus the $j$-th largest eigenvalue of $J(u)^{-1}$ is at least $(1-u\lambda_j)^{-2}$ by the min--max principle. Multiplying gives $\sqrt{\det J(u)}\le\prod_i(1-u\lambda_i)$.
+
+Since $a=\dot V+\sum_i\lambda_i$, the case $a=0$ is immediate. For $a>0$ put $l=\sum_i\lambda_i^2/a$. Use the preceding bound and the tangent to $V$, then Jensen on $\log(1-\beta u)/\beta$ with weights $\lambda_i/a$ at $\lambda_i$ and weight $\dot V/a$ at zero. This function is concave in $\beta$ for $0\le\beta u<1$ by its series, with value $-u$ at zero. Thus
+\[
+ 1=\int_0^{(L-x)/z}\frac{h(x+zu)}{h(x)}\,du
+ \le\int_0^\infty e^{-\dot V u}\prod_i(1-u\lambda_i)_+\,du
+ \le\int_0^\infty (1-lu)_+^{a/l}\,du=\frac1{a+l},
+\]
+where $v_+=\max(v,0)$ and for $l=0$ the last integrand is $e^{-au}$. This proves the last inequality in \eqref{eq:conditions}.
+\end{proof}
+
+For example, if $M=\operatorname{diag}(f_i^2)$ with positive concave nonincreasing $f_i$, these radii are concave. Indeed the function $(\sum b_i^2/s_i^2)^{-1/2}$ of the positive variables $s_i$ is nondecreasing in each and concave. To see concavity, restrict to a line of velocity $v_i$. The sign of the second derivative is the sign of
+\[
+ \left(\sum_i b_i^2 v_i/s_i^3\right)^2-
+ \left(\sum_i b_i^2/s_i^2\right)\left(\sum_i b_i^2 v_i^2/s_i^4\right)\le0 .
+\]
+The same argument combines any fixed diagonal blocks satisfying the radial hypothesis, using their radii for the nonzero components of $b$.
+
+\section{Geometric applications}\label{sec:geometry}
+
+For all geometric applications in this section the axial potential
+$V$ is real, convex and nondecreasing on $[0,L)$, $0<L\le\infty$.
+
+\subsection{Scaled independent factors}
+
+Take positive nonincreasing concave functions $f_i$ on this interval,
+$1\le i\le m$. Normalize $V(0)=0$ and $f_i(0)=1$ by changing the
+normalizing constant and the scales of the factors.
+For positive integers $d_i$ assume
+\[
+ h(t)=e^{-V(t)}\prod_{i=1}^m f_i(t)^{d_i},\qquad p(0)=\int_0^L h(t)\,dt<\infty.
+\]
+Let $X$ have density $h(|x|)/(2p(0))$ on $(-L,L)$.
+
+\begin{theorem}\label{th:boxes}
+Let $L$, $V$, $f_i$, $d_i$ and $X$ be as above, and let $Z_i$, $1\le i\le m$, be independent centered random vectors in $\R^{d_i}$ with
+densities, finite differential entropy and finite positive definite
+covariance, jointly independent of $X$. Then
+\begin{equation}\label{eq:blocks}
+ G\big(X,(f_i(|X|)Z_i)_{i=1}^m\big)\ \ge\ \sum_{i=1}^m G(Z_i).
+\end{equation}
+Equality holds precisely when $L<\infty$, $V$ is constant and either
+all $f_i$ are constant or all but one are constant and the exceptional
+factor has $d_j=1$ and $f_j(t)=1-t/L$.
+In particular, if all $d_i=1$ and all $Z_i$ are uniform on $[-1,1]$, the gap is
+nonnegative. Its zeros are uniform laws on products of intervals,
+possibly with a single pair of coordinates forming a diamond.
+\end{theorem}
+
+\begin{proof}
+The even extensions of $V$ and $f_i$ are respectively convex and
+concave, hence locally Lipschitz. For finite $L$, $f_i(t)\ge1-t/L$
+by the chord bound. For infinite $L$, positivity and concavity force
+all $f_i$ to be constant, and integrability forces $V$ to grow at least
+linearly up to an additive constant. These facts and boundedness of
+$V e^{-V/2}$ give finite second moments and integrability of $V$
+and $\log f_i$ under $h$.
+
+Take $M(t)=\bigoplus_i f_i(t)^2 I_{d_i}$. The conditional entropy
+of the factors given $X=x$ is their original entropy sum plus
+$\sum_i d_i\log f_i(|x|)$. This last term cancels in the joint
+entropy against the same term with opposite sign from $-\log h(|x|)$.
+The covariance is block diagonal with blocks $\E_0 t^2$ and
+$(\E_0 f_i^2)\Cov(Z_i)$, since the conditional means vanish.
+Consequently the difference in \eqref{eq:blocks} is
+\[
+ \log\frac{p(0)^2 e^{2\E_0 V}}{3(\E_0 t^2)\det(\E_0 M)} .
+\]
+Proposition~\ref{prop:radial} applies to the scalar entries of $M$
+combined as above. In the nonconstant equality case of
+Theorem~\ref{th:profile}, $M(0)=I$ makes the normalizing congruence
+orthogonal. Thus $I-M(t)$ has rank one for $0<t<L$ and its only
+nonzero eigenvalue is $1-(1-t/L)^2$. The diagonal form and monotonicity
+give exactly the stated single exceptional entry. Conversely both
+forms give equality by that theorem.
+\end{proof}
+
+For the corresponding moment calculation with one homothetic convex fiber and no axial weight, see \cite[Lemma~5.1]{FMS}.
+
+For independent factors uniformly distributed on $[-1,1]$, the joint law has density proportional to $e^{-V(|x|)}$
+on $|x|<L$, $|y_i|\le f_i(|x|)$. Adjoining an independent uniform interval leaves the gap unchanged. Taking all the widths constant therefore recovers the one-dimensional entropy bound of Madiman, Nayar and Tkocz \cite[Theorem~1, $p=2$]{MNT} with equality only for a uniform interval.
+
+\subsection{Common edge directions}
+
+For $k,d\ge1$ and a full-dimensional convex body $K\subset\R^k\times\R^d$ write
+$K_x=\{y:(x,y)\in K\}$ and let $\Omega$ be the interior of its
+projection onto $\R^k$.
+
+\begin{lemma}\label{lem:edges}
+If $K_x$ is a parallelepiped for a dense set of $x\in\Omega$, then
+there is a single basis $e_1,\ldots,e_d$ of the second factor such that
+\[
+ K_x=\left\{\sum_{i=1}^d (c_i(x)+s_i f_i(x))e_i:
+                      |s_i|\le1\right\},\qquad x\in\Omega .
+\]
+Here $f_i>0$ and each $f_i+c_i$ and $f_i-c_i$ is concave on $\Omega$.
+\end{lemma}
+
+\begin{proof}
+Each interior fiber is full dimensional, by interpolating a fiber
+through an interior point of $K$ with a fiber beyond $x$. For every
+unit vector $v$ the support function
+$H_v(x)=\max_{y\in K_x}v^\top y$ is concave in $x$. These functions
+are uniformly bounded and therefore locally Lipschitz with a common
+bound on each compact subset of $\Omega$. Thus the fibers vary
+in a locally Lipschitz manner in Hausdorff distance.
+Approximating any interior fiber by parallelepipeds
+$c+\sum_i[-a_i,a_i]$, we can pass to a subsequence of the bounded
+centers and generators. The limiting generators are independent by
+full dimensionality. This extends the hypothesis to every interior fiber.
+
+Restrict to a segment $x(s)$ in $\Omega$, parametrized affinely.
+Locally near any parameter $s_0$ the generators can be ordered and
+oriented continuously. Indeed their unordered list up to signs is
+unique, being given by the half-edge vectors, so the same compactness
+argument gives convergence up to signed permutations. Matching to
+the distinct oriented vectors at $s_0$ fixes the choices locally.
+Each vertex $y_\epsilon=c+\sum_i\epsilon_i a_i$, $\epsilon_i=\pm1$,
+is locally Lipschitz in $s$. To see this, choose $d$ linearly independent
+fixed vectors $v$ with $\epsilon_i v^\top a_i(s_0)>0$ for every $i$.
+These inequalities persist nearby, so $v^\top y_\epsilon=H_v(x(s))$.
+Invert this fixed system. The generators are half differences of vertices.
+
+At a parameter where all the vertices are differentiable, fix any
+facet normal $v$ of the current fiber. For each incident vertex the
+function $g=v^\top y_\epsilon$ lies below $H=H_v(x(s))$ with equality
+there. Hence $H'_-\le g'\le H'_+$, and concavity forces equality.
+The endpoints of an edge have equal velocity components along each
+of its $d-1$ independent incident facet normals. The derivative of
+the edge is therefore parallel to it. The locally Lipschitz function
+$a_i/|a_i|$ has derivative zero almost everywhere and is locally
+constant. The unordered directions are constant along the segment,
+hence throughout $\Omega$. Choose them as the fixed basis. Evaluation
+of the support functions at both signs of the dual basis vectors
+gives the two concavity assertions.
+\end{proof}
+
+\begin{corollary}\label{cor:parallel}
+Let $V$ be real, convex and nondecreasing on $[0,L)$. Suppose a convex body $K=-K$ in $\R\times\R^d$, $d\ge1$, projects onto $[-L,L]$ in the first coordinate and
+almost every fiber $K_x$ is a parallelepiped. Assume the center $c(x)$ of $K_x$ is affine
+in $x$, meaning that $(x,c(x))$ lies on one fixed line for almost
+every $x$. Then the law proportional to $e^{-V(|x|)}$ on $K$ has
+nonnegative gap $G$. Equality holds exactly for constant $V$ and a
+parallelepiped $K$.
+\end{corollary}
+\begin{proof}
+The centers in Lemma~\ref{lem:edges} are continuous and odd. The
+affine assumption therefore permits one linear shear $y\mapsto y-bx$
+to center every interior fiber. The assumption holds, for instance, under the
+symmetry $(x,y)\mapsto(x,-y)$. The widths are even and concave.
+Apply Theorem~\ref{th:boxes} in the fixed edge coordinates, rescaling
+at zero. The equality sets there are parallelepipeds, since the
+diamond is a parallelogram and the closed body is determined by its
+interior fibers. Conversely a uniform parallelepiped has zero gap
+by affine invariance.
+\end{proof}
+
+\subsection{Ellipsoids with varying axes}
+
+\begin{proposition}\label{prop:ellipsoids}
+Let $V$ be real, convex and nondecreasing on $[0,L)$. Let a convex body $K=-K$ in $\R\times\R^d$, $d\ge1$, have projection $[-L,L]$ to the first coordinate, and let its fibers $K_x$, $|x|<L$, be ellipsoids
+whose centers are affine in $x$. Write $\mathbb B_d$ for the Euclidean unit ball
+in the fiber. If $Z$ has density proportional to $e^{-V(|x|)}$ on
+$K$, then
+\[
+ G(Z)\ge G(U_{\mathbb B_d}).
+\]
+Equality holds exactly for constant $V$ and, after centering by a
+shear, constant fibers or, in dimension $d=1$, a diamond.
+For $d\ge2$ the lower bound is strictly positive.
+\end{proposition}
+\begin{proof}
+After the shear write $K_x=M(|x|)^{1/2}\mathbb B_d$. The support
+functions $\sqrt{b^\top M b}$ are concave and nonincreasing on the
+positive half by convexity and symmetry, so the entries of $M$ are
+locally Lipschitz by polarization. The radii
+$(b^\top M^{-1}b)^{-1/2}$ are also concave and nonincreasing, by
+intersecting the fibers with the fixed line through $b\ne0$.
+With $h=e^{-V}\sqrt{\det M}$ the conditional law is a linear image
+of $U_{\mathbb B_d}$, with covariance $M/(d+2)$. All integrals
+are finite as in Theorem~\ref{th:boxes}, since the fibers are bounded
+and contain $(1-t/L)K_0$ at $t\ge0$. The entropy calculation now gives
+\[
+ G(Z)-G(U_{\mathbb B_d})=
+ \log\frac{p(0)^2 e^{2\E_0 V}}{3(\E_0 t^2)\det(\E_0 M)}\ge0
+\]
+by Proposition~\ref{prop:radial}. If $d\ge2$, the exceptional matrix
+in Theorem~\ref{th:profile} has support function
+$\sqrt{(1-t/L)^2+1}$ in the sum of the first two coordinate directions
+after the fixed change of coordinates. This function is strictly
+convex, ruling out that case. In dimension one the exceptional form
+gives precisely the diamond. Finally, of a ball and a cube of the
+same volume centered at zero, the ball has smaller integral of
+$|y|^2$ for $d\ge2$, by comparing the two set differences. Both
+covariances are scalar, giving the strict gap for the ball.
+\end{proof}
+
+For example, for $0\le t\le1$ take
+\[
+ M(t)=I-\tfrac18\left[t\begin{pmatrix}2&0\\0&1\end{pmatrix}
+                  +t^2\begin{pmatrix}2&1\\1&2\end{pmatrix}\right].
+\]
+This matrix is at least $3I/8$, decreasing and concave in the
+positive semidefinite order. The support functions of the ellipsoids
+at $t=|x|$ are thus concave in $x$, which gives a convex body by the
+support function criterion for inclusion. The two coefficient matrices
+do not commute. Since $M(0)=I$, a simultaneous diagonalization of all $M(t)$ by one
+congruence would, after rescaling, be a diagonalization by an orthogonal matrix.
+This is impossible.
+
+\subsection{Covariance majorants}
+
+The matrix in the comparison can be chosen independently of the
+conditional covariance. In particular it can encode the volume of
+a section even when that section changes shape.
+
+\begin{proposition}\label{prop:majorant}
+Let $L$, $h$, $V$ and $M$ satisfy the assumptions of
+Theorem~\ref{th:profile}. Here $V$ need not be convex or monotone. Let $X$ have density $h(|x|)/(2p(0))$
+on $(-L,L)$, where $p(0)=\int_0^Lh$. Let $Y\in\R^d$
+have conditional mean affine in $x$, and write $C(t)$ and $S(t)$
+for the averages of the conditional covariances and differential
+entropies respectively at $x=\pm t$. Assume finite second moments,
+finite entropies and integrable conditional entropies. Suppose that
+\begin{equation}\label{eq:majorant}
+ S(t)\ge\log h(t)+V(t)\quad\text{almost everywhere},\qquad
+ \det(12\,\E_0 C)\le\det(\E_0 M).
+\end{equation}
+Then $G(X,Y)\ge0$. Equality holds precisely for equality in both
+comparisons in \eqref{eq:majorant} and in Theorem~\ref{th:profile}.
+\end{proposition}
+\begin{proof}
+Subtract the affine conditional mean by an affine transformation of
+determinant one. The covariance then has blocks $\E_0 t^2$ and
+$\E_0 C$. The joint entropy is
+$\log(2p(0))+\E_0(S-\log h)$ by conditioning. Hence
+\[
+ G(X,Y)\ge
+ \log\frac{p(0)^2 e^{2\E_0 V}}{3(\E_0 t^2)\det(12\,\E_0 C)}
+ \ge\log\frac{p(0)^2 e^{2\E_0 V}}{3(\E_0 t^2)\det(\E_0 M)}\ge0 .
+\]
+Each step gives the asserted equality condition.
+\end{proof}
+
+For an origin-symmetric convex body $K$ over a line with affine
+section centroids, use the joint density proportional to $e^{-V(|x|)}$
+on $K$ and put $f(t)=|K_t|^{1/d}$. By Brunn--Minkowski, $f(|x|)$
+is concave. Thus $h=e^{-V}f^d$, $S=d\log f$ and $M=f^2 I$ meet
+the profile assumptions by Proposition~\ref{prop:radial}. It suffices
+that
+\begin{equation}\label{eq:volumemajorant}
+ \det(12\,\E_0 C)\le(\E_0 f^2)^d .
+\end{equation}
+For instance this follows if a fixed positive definite $N$ of
+determinant one satisfies
+$\tr(12N^{-1}C(t))\le d f(t)^2$ almost everywhere, by averaging
+and the arithmetic--geometric mean inequality. In particular, if
+$C(t)$ is proportional to one fixed matrix, the sectional inequalities
+$|K_t|^2\ge\det(12 C(t))$ suffice, by normalizing that matrix to
+determinant one. Here we assume the sectional inequalities,
+since affine centroids alone do not imply them.
+
+For $d\ge2$ suppose \eqref{eq:volumemajorant} holds. Zero gap of the joint law then forces
+constant $V$ and constant $f$ by Theorem~\ref{th:boxes} applied
+to $d$ copies of the same width. The Minkowski midpoint of any two
+interior sections is contained in the intermediate section, and all
+three section volumes agree. Equality in Brunn--Minkowski implies
+that the sections are translates. After subtracting their affine
+centroids the body is a cylinder, and equality holds exactly when
+its common section has zero gap and $V$ is constant. For $d=1$ the
+interval fibers are covered by Corollary~\ref{cor:parallel}.
+
+\section{Moving centers and stability in total variation}\label{sec:stability}
+
+Write $\mathcal D(Z)=\inf_P\TV(Z,U_P)$, where $P$ ranges over centered
+parallelepipeds of the dimension of $Z$ and total variation means half
+the $L^1$ distance of probability densities. Both $\mathcal D$ and $G$
+are invariant under invertible linear changes of coordinates.
+All constants in this section are absolute. In particular
+the stability estimate uses the gap itself, without division by the dimension.
+
+\begin{theorem}\label{th:stability}
+Let $d\ge1$, $0<L\le\infty$. On $[0,L)$ take positive nonincreasing concave
+functions $f_i$ with $f_i(0)=1$, $1\le i\le d$, and a real-valued nondecreasing
+convex function $V$ with $V(0)=0$. Assume
+$h=e^{-V}\prod_i f_i$ is integrable. Let the centers $m_i$ be odd functions such
+that $f_i(|x|)\pm m_i(x)$ are concave on $(-L,L)$. Let $Z$ have
+density proportional to
+\[
+ e^{-V(|x|)}\mathbf 1_{\{|x|<L,\ |y_i-m_i(x)|\le f_i(|x|),\ 1\le i\le d\}} .
+\]
+Let $G_0$ be the gap of the law with all $m_i$ replaced by zero. Then, with the distance $\mathcal D$ above and an absolute constant $C$,
+\[
+ \mathcal D(Z)\le C G_0 .
+\]
+There is an absolute $\theta_*>0$ such that if
+\begin{equation}\label{eq:smallcenters}
+ |m_i''|\le\theta_* (-f_i'')\qquad(0<x<L,\ 1\le i\le d)
+\end{equation}
+as measures, then $G(Z)\ge G_0/2$, so $\mathcal D(Z)\le 2C G(Z)$.
+Under this hypothesis $G(Z)=0$ precisely when $L<\infty$, $V$ is
+constant, all centers are linear, and either all widths are constant
+or exactly one is nonconstant and equals $1-x/L$ on $[0,L)$.
+\end{theorem}
+
+By Lemma~\ref{lem:edges}, a linear map and a change of the normalizing constant, the theorem applies to the law with density proportional to $e^{-V(|x|)}$ on every origin-symmetric convex body in $\R\times\R^d$ whose interior sections over the first coordinate are parallelepipeds. If their centers lie on one line, a shear gives $G_0=G(Z)$, so $\mathcal D(Z)\le CG(Z)$.
+
+The condition \eqref{eq:smallcenters} says that $\theta_* f_i\pm m_i$
+are concave on the positive half. For polygonal profiles this bounds
+each change of midpoint slope by a fixed fraction of the drop in
+half-width slope. The locations of the bends may differ between
+coordinates. The estimate using $G_0$ alone allows all centers
+compatible with convexity.
+
+\subsection{Quantitative slack in the centered comparison}
+
+Rescale the base so $p(0)=\int_0^L h=1$. Write $X$ for the absolute
+value of the base coordinate, with density $h$, and $\|\cdot\|_2$
+for the norm in this law. In Theorem~\ref{th:profile} take
+$M=\operatorname{diag}(f_i^2)$. The hypotheses hold by
+Proposition~\ref{prop:radial} and its diagonal example. For the tail starting at $x$ put
+\[
+ \alpha_i=-z f_i'/f_i,\quad \alpha_0=zV',\quad
+ a=\sum_{i=0}^d\alpha_i,\qquad z=p(x)/h(x).
+\]
+In $u=(X-x)/z$ the conditional density is $h(x+zu)/h(x)$.
+The integrability conditions hold since $V e^{-V}\le C e^{-V/2}$.
+On an infinite interval all widths are constant and $V$ grows at
+least linearly up to an additive constant.
+
+Here $D=0$ and $D_*=\delta_0=2(\E_x V-V(x))\ge0$. In particular
+\[
+ v_i=1+\delta_i=\frac{f_i(x)^2}{\E_x f_i(X)^2},\quad
+ \xi=\delta_0+\sum_{i=1}^d\delta_i,\quad
+ \sigma=\sum_{i=1}^d\delta_i^2,\qquad P=e^{\delta_0}\prod_{i=1}^d v_i.
+\]
+We have $1\le v_i\le2$ and $\alpha_i\le1/2$ for $i\ge1$.
+Also $\xi\le2$ throughout. Indeed $\delta_0$ is bounded since
+$0\le\dot V=\alpha_0\le1$ and the future elapsed time is exponential
+of mean one. The identity
+$\dot\xi=\xi+\sigma-2a-2\sum_{i=1}^d\delta_i\alpha_i$
+gives $\dot\xi\ge\xi-2a-a(1-a)\ge\xi-2$ by completing squares.
+Boundedness gives the assertion by integration to infinity.
+
+The centered entropy and covariance give
+$G_0=\log(P(0)/(3q(0)))$, where $q(0)=\E X^2$.
+In \eqref{eq:forcing} recall
+\[
+ \mathcal K=6-4\xi+\xi^2+\sigma+(1-\xi)a-2\sum_{i=1}^d\delta_i\alpha_i-6/P .
+\]
+This is nonnegative by Lemma~\ref{lem:cubic}. For $0<b\le1$,
+\begin{equation}\label{eq:stabintegration}
+ G_0\ge e^{-2-3b}\int_0^b \tau \mathcal K(\tau)\,d\tau .
+\end{equation}
+Indeed bound the logarithm below by $(P(0)-3q(0))/P(0)$, with
+$P(0)\le e^2$. In the iterated integral for $P(0)-3q(0)$ over
+$0\le s\le\tau\le b$, the forcing is $P(\tau)\mathcal K(\tau)\ge \mathcal K(\tau)$ and
+both exponential rates are at most three.
+
+We claim the following two bounds, where $\gtrsim$ allows an absolute
+positive factor.
+\begin{equation}\label{eq:stabforce}
+ \begin{aligned}
+ \mathcal K&\gtrsim\xi &&\text{if }\max_{i\ge1}\delta_i\le .9,\\
+ \mathcal K&\gtrsim(\xi-\delta_j)+(1-\delta_j)^2+1-2\alpha_j
+                 &&\text{if }\delta_j\ge1/2,\ j\ge1 .
+ \end{aligned}
+\end{equation}
+For the first use $\lambda=\sigma/\xi$ at $\xi>0$. The scalar proof
+gives
+\[
+ \mathcal K\ge 6-4\xi+\xi^2+\xi\lambda
+ -\frac{\xi-1+\sqrt{(\xi-1)^2+4\xi\lambda}}{2}
+ -6(1+\lambda)^{-\xi/\lambda}.
+\]
+Use the continuous exponential convention at zero. As $\xi\to0$,
+uniformly for $0\le\lambda\le\xi$, this is $2\xi+O(\xi^2)$.
+On the remaining compact range with $\lambda\le.9$ it is strictly
+positive by Lemma~\ref{lem:cubic}.
+
+For the second bound put $d_1=\delta_j$, $\Delta=\xi-d_1$. We first
+have $\mathcal K\gtrsim\xi-\lambda\ge d_1\Delta/\xi\ge\Delta/4$.
+Indeed the difference between $(1+\lambda)^{\xi/\lambda}$ and
+the cubic lower bound used in Lemma~\ref{lem:cubic} is at least
+\[
+ (1+\lambda)\frac{2(\xi-\lambda)\lambda^4}{5(2+\lambda)^5}
+\]
+by the third term of the log series. Here
+$\lambda\ge d_1^2/\xi\ge1/8$, and both bounds are between one and $e^2$,
+so their reciprocal difference supplies the estimate. We used
+$\xi^2-\sigma\ge d_1\Delta$.
+
+Next $\alpha_i\le2\delta_i$ for all $i$. Indeed $\E_x u\ge1/2$ since its
+density is at most one. The tangent gives
+$1-f_i(X)/f_i(x)\ge\alpha_i u$, and $1-1/v_i\le\delta_i$ bounds the
+mean of the left side from above. For the potential use
+$V(X)-V(x)\ge\alpha_0 u$. Consequently the terms involving indices
+other than $j$ change $\mathcal K$ by $O(\Delta)$, using also
+$0\le\log(P/v_j)\le\Delta$. For the remaining terms,
+\[
+ \begin{aligned}
+ &6-4d_1+2d_1^2+(1-3d_1)\alpha_j-\frac6{1+d_1}\\
+ &\quad =\frac{(1-d_1)^2(2d_1+1/2)}{1+d_1}
+ +(3d_1-1)(1/2-\alpha_j).
+ \end{aligned}
+\]
+Both summands are nonnegative. Absorb the $O(\Delta)$ by the
+earlier bound on $\mathcal K$ to obtain \eqref{eq:stabforce}.
+
+Let $d_*=\max_{i\ge1}\delta_i(0)$. We conclude that
+\begin{equation}\label{eq:stabinitial}
+ G_0\gtrsim
+ \begin{cases}
+ \xi(0),& d_*<3/4,\\
+ \xi(0)-d_*+(1-d_*)^2,&d_*\ge3/4 .
+ \end{cases}
+\end{equation}
+Indeed take $b=1/100$ in \eqref{eq:stabintegration}. The equations
+$\dot\delta_i=v_i(\delta_i-2\alpha_i)$ for $i\ge1$ and
+$\dot\delta_0=\delta_0-2\alpha_0$ give
+$e^{-6\tau}\delta_i(0)\le\delta_i(\tau)\le e^{2\tau}\delta_i(0)$.
+In the first case every $\delta_i$ with $i\ge1$ stays below $.9$, giving the
+result by \eqref{eq:stabforce}. In the second choose $j$ attaining $d_*$.
+Then $\delta_j\ge1/2$ throughout the interval, so we obtain the term
+$\xi(0)-d_*$. Write $\epsilon=1-\delta_j$ and $D_1=1-2\alpha_j\in[0,1]$.
+We have $\dot\epsilon=v_j(\epsilon-D_1)\ge-2D_1$. If $\epsilon$
+stays at least $\epsilon(0)/2$, the square term in \eqref{eq:stabforce}
+suffices. Otherwise $\int_0^b D_1\ge\epsilon(0)/4$, giving
+$\int_0^b\tau D_1(\tau)\,d\tau\ge\epsilon(0)^2/32$ by placing that mass
+as far left as possible with density at most one. This proves
+\eqref{eq:stabinitial}.
+
+\subsection{Loss from the centers}
+
+We show
+\begin{equation}\label{eq:stabres}
+ \sum_{i=1}^d\inf_{c\in\R}\|1-f_i(X)-cX\|_2^2\le C_1G_0 .
+\end{equation}
+For any $i$, $\|1-f_i(X)\|_2^2\le1-\E f_i(X)^2\le\delta_i(0)$.
+Thus \eqref{eq:stabinitial} suffices except for the dominant width in
+the second case. Put $f=f_j$, $\Delta=\xi(0)-d_*$,
+$\epsilon=1-d_*$ and $H=h/f$, nonincreasing from one. In the quantile
+variable $y=\int_0^x h$ put
+\[
+ w(y)=f(x)^2,\qquad u(y)=w(y)-(1-y).
+\]
+Since $dw/dy=2f'(x)/H(x)$ is nonincreasing, $u$ is concave nonnegative
+with integral $1/(1+d_*)-1/2=\epsilon/(2(1+d_*))$ on $[0,1]$.
+Use one-sided limits at the endpoints. Comparing with the two chords
+through a maximum gives $\sup u\le\epsilon$. Its total variation is
+at most $2\epsilon$. Thus
+\[
+ \int_0^L f(x)|2f'(x)+H(x)|\,dx\le2\epsilon,\qquad
+ \sqrt{p(x)}\le f(x).
+\]
+The second inequality is $w(y)\ge1-y$.
+
+Furthermore $\E(1-H(X))\le\E V(X)+\sum_{i\ne j}\E(1-f_i(X))\le\Delta$,
+where the sum runs over the widths $f_i$ with $i\ge1$. Since $1-H$ is nondecreasing,
+$1-H(x)\le\min(1,\Delta/p(x))$. In the time variable $\tau$,
+$dx=z\,d\tau$ with $z\le1$. Hence
+\[
+ \int_0^L\sqrt{p(x)}(1-H(x))\,dx
+ \le\int_0^\infty e^{-\tau/2}\min(1,\Delta e^\tau)\,d\tau\le4\sqrt\Delta .
+\]
+Integrating $f'(x)+1/2$ against $\mathbf1_{\{X>x\}}$, of norm
+$\sqrt{p(x)}$, now gives
+\[
+ \|f(X)-1+X/2\|_2\le
+ \tfrac12\int_0^L\sqrt{p(x)}\,|2f'(x)+1|\,dx\le\epsilon+2\sqrt\Delta .
+\]
+Squaring proves \eqref{eq:stabres}.
+
+Under \eqref{eq:smallcenters} the functions $\theta_*(1-f_i)\pm m_i$
+are convex on the positive half and vanish at zero. Dividing by $x$
+yields nondecreasing functions. Take two independent draws with law
+weighted by $X^2/\E X^2$. The difference of the values of $m_i(x)/x$
+is bounded in absolute value by $\theta_*$ times the absolute difference
+for $(1-f_i(x))/x$. The variance identity for two independent copies
+therefore gives
+\[
+ \inf_c\|m_i(X)-cX\|_2^2\le
+ \theta_*^2\inf_c\|1-f_i(X)-cX\|_2^2.
+\]
+The entropy and base law are unchanged by the translations. Shear
+each center by its least squares coefficient. The base is now
+uncorrelated with the other coordinates. The remaining covariance is
+the diagonal matrix with entries $1/(3v_i(0))$ plus the covariance of
+the residual centers under the law of the base coordinate $x$ on $(-L,L)$. The log determinant
+increase is at most the trace of the latter against the inverse of
+the former. Thus
+\[
+ 0\le G_0-G(Z)\le 3\sum_i v_i(0)\inf_c\|m_i(X)-cX\|_2^2
+ \le 6 C_1\theta_*^2G_0 .
+\]
+Choose $0<\theta_*\le1$ with $6C_1\theta_*^2\le1/2$. If $G(Z)=0$,
+then $G_0=0$ and every center is linear. Theorem~\ref{th:profile}
+gives exactly the equality cases stated, which conversely are
+parallelepipeds after shearing.
+
+\subsection{A planar estimate}
+
+\begin{lemma}\label{lem:plane}
+Every origin-symmetric planar convex body $B$ satisfies $G(B)\ge0$
+with equality precisely for parallelograms, and
+$\mathcal D(U_B)\le C_2 G(B)$.
+\end{lemma}
+
+\begin{proof}
+A maximizer of $e^{-G}$ among origin-symmetric planar convex bodies exists. Send two points of largest absolute
+determinant to the coordinate vectors. The normalized bodies contain
+the symmetric convex hull of the coordinate vectors and lie in $[-1,1]^2$ by the
+determinant condition. Use Hausdorff compactness and continuity of
+volume and moments. Normalize a maximizer to have covariance $I$.
+
+It must be a polygon. Otherwise take an accumulation point of extreme
+points and take the positive vertical direction parallel to its radius.
+Near that point the upper boundary is a concave graph $u(x)$, positive
+and bounded away from zero, separated from the lower graph $-u(-x)$.
+Here $x$ is near zero, an interior projection point. The extreme points
+there project into the support of $-u''$. In arbitrarily short intervals
+$J$ near zero there are therefore three disjoint compact sets of positive
+curvature measure. A nonzero linear combination of the restrictions
+of $-u''$ to these sets has mass and first moment zero. Its twice
+integrated primitive $\phi$ from the left is supported on $J$. Vary
+the upper graph to $u+\epsilon\phi$ and reflect for the lower graph.
+This preserves convexity for small parameters of either sign by
+domination of the second derivative measure and positivity of the
+chord lengths there.
+
+Let $M_2$ be the unnormalized second moment matrix and $V_2$ the area.
+At zero $M_2=V_2 I$. The log objective is
+$\log\det M_2-4\log V_2$ up to a constant. The area is affine under
+this variation. Integrating to the moving graphs gives
+$\|M_2'\|_F\le C\int_J|\phi|$ and $\tr M_2''=4\int_J u\phi^2$.
+Thus the second derivative of the objective is at least
+$c\int_J\phi^2-C'(\int_J|\phi|)^2>0$ for sufficiently short $J$,
+by Cauchy with constants fixed by the body. This contradicts maximality.
+
+For a polygon with at least six vertices we follow Meckes \cite[Theorem~2.9]{Meckes}. Slide one vertex parallel
+to the segment joining its neighbors, and its opposite by the opposite
+displacement. Small slides of either sign preserve convexity. With that
+segment horizontal, the two triangular caps move by horizontal shears
+fixing the two base lines. The middle band has interior since the
+neighbors are not antipodal. It stays fixed. Thus horizontal chord
+lengths are unchanged and their centers change by a multiple of an
+odd piecewise affine function of height, zero on the middle interval
+and nonzero beyond. The covariance determinant equals the fixed height
+variance times the sum of the fixed mean conditional variance and the
+squared distance of the centers from linear functions in that height
+law. This is strictly convex in the slide parameter. Area is constant,
+again contradicting maximality. Thus every maximizer is a parallelogram,
+which gives $G(B)\ge0$ with the asserted equality case.
+
+For the quantitative assertion we specialize the method of \cite[Proposition~2.1 and Lemmas~2.2 and~3.1]{Local}. Here we interpolate at two points per side and integrate one-dimensional hinges. Compactness in the same normalization
+reduces the problem to bodies arbitrarily close to a square up to
+linear maps. Indeed any sequence with gap tending to zero has a
+subsequence converging after normalization to a parallelogram.
+Use the square $Q=[-1,1]^2$ and write $k$ for the gauge of $B$, so
+$\|x\|_\infty\le k(x)\le(1+t)\|x\|_\infty$ for arbitrarily small $t>0$
+after a linear map and a dilation.
+
+We can choose $A=I+E$ with induced infinity norm $\|E\|_\infty\le8t$
+so that on each side of $Q$ the function $f(s)=k(Ax)-1$, parametrized
+by the free coordinate $s\in[-1,1]$, vanishes at $s=\pm1/2$.
+Indeed for each positive side $i$ and candidate $E$ in this ball, take
+$b_\pm=k(Ax_\pm)-(Ax_\pm)_i$ at these two points.
+The $i$-th coordinate dominates in absolute value and is positive when
+$t$ is small, so $0\le b_\pm\le2t$. Map row $i$ of $E$ to the negative
+coefficients of the affine interpolant of $b_\pm$, with the intercept
+in column $i$. The row sum of absolute values is at most $4t$.
+This gives a continuous self-map, so Brouwer gives a fixed point.
+The other two sides follow by symmetry. In particular $A$ is invertible
+and $\|f\|_\infty=O(t)$.
+
+On each side let $\E_s$ denote the uniform mean, $D(s)=3s^2-1$ and
+$\kappa=\E_s Df$. We claim $\E_s |f|\le C\kappa$. Subtract a supporting
+affine function at zero to obtain a nonnegative convex function $g$
+with minimum zero there. It is a nonnegative mixture of
+$(s-v)_+$ and $(-s-v)_+$ for $0\le v\le1$, by integrating its
+one-sided slopes. On each hinge the mean is $(1-v)^2/4$ and the
+mean against $D$ is $(1-v^2)^2/8$ by integration. Thus
+$\E_s g\le2\kappa$ since $D$ annihilates affine functions.
+Monotonicity on either side of zero bounds $g(\pm1/2)$ by
+$4\E_s g$, and these values determine the subtracted affine function
+since $f(\pm1/2)=0$. This proves the claim.
+
+Now average over the four sides, writing $\E$ for this combined mean.
+In the coordinates of $A^{-1}B$ the radial fraction on a ray through
+a side point is $(1+f)^{-1}$. Thus the area ratio to $Q$ is
+$\nu=\E(1+f)^{-2}$ and the ratio of the integrals of squared radius is
+$I=\E[(1+D/4)(1+f)^{-4}]$. Indeed the squared norm on a side is
+$1+s^2=(4+D)/3$. Taylor expansion yields
+\[
+ \nu=1-2\E f+O(t\E|f|),\qquad
+ I=1-4\E f-\E Df+O(t\E|f|).
+\]
+Bounding the covariance determinant by the squared half-trace gives
+$G(B)\ge 2\log(\nu^2/I)\ge c\E|f|$ for small $t$, by the side estimate.
+The symmetric difference relative to $Q$ has area
+$\E|(1+f)^{-2}-1|\le C\E|f|$ in units of the area of $Q$.
+This also bounds the total variation distance to its uniform law,
+as required.
+\end{proof}
+
+\subsection{Reduction of the distance to a planar body}
+
+We finish Theorem~\ref{th:stability} with arbitrary compatible centers.
+Subtract the linear shear of slope $m'_{i,+}(0)$ from every center.
+The supporting lines at zero of $1-f_i\pm m_i$ on the positive half
+give $|m_i(x)|\le1-f_i(x)+f'_{i,+}(0)x\le1-f_i(x)$ after this shear.
+Thus all fiber coordinates lie in $[-1,1]$.
+
+If $d_*<3/4$, then
+$\E(1-h(X))\le \E V(X)+\sum_i\E(1-f_i(X))\le\xi(0)$.
+The distance to the full cube equals $p(1)$ since $L\ge1$, the
+density is at most $2^{-(d+1)}$ and its support for $|x|\le1$
+is inside the cube. If $h$ drops below $1/2$ before one, then
+$p(1)\le2\E(1-h(X))$ by monotonicity. Otherwise
+$p(1)=\int_0^1(1-h)\le2\E(1-h(X))$.
+Use \eqref{eq:stabinitial}.
+
+In the other case use the dominant width $f$ and $H$ as above.
+We have $L\le40$. Indeed $\E(1-f^2)\ge3/7$.
+If $L>4$ and $f(4)>.9$, this expectation is at most
+$.19+e^{-4}<3/7$ since $z\le1$ implies $p(4)\le e^{-4}$.
+Thus $f(4)\le.9$ when $L>4$, and concavity gives the claimed bound.
+
+Let $[0,b)$ be the initial interval where $H\ge1/2$, ignoring
+endpoints. The remaining probability $p(b)$ is at most $2\Delta$.
+Set $s=\int_0^b f$. Then
+\[
+ |s-1|\le p(b)+\int_0^b f(1-H)\le4\Delta .
+\]
+Take $\Delta<1/16$, since otherwise the conclusion follows from
+\eqref{eq:stabinitial} by enlarging $C$. Let $B$ be the closure of the planar set obtained by taking
+the original $j$-th interval in the sheared coordinates for each $|x|<b$. The product of $B$ with the other
+$d-1$ full intervals contains the support up to $b$. Its indicator
+times $2^{-(d+1)}$ gives mass $s$ and dominates the density there.
+The $L^1$ distance to this unnormalized density is $s-1+2p(b)$.
+Normalizing therefore gives
+\[
+ \TV(Z,U_B\otimes U_{[-1,1]^{d-1}})\le C\Delta .
+\]
+With $\E_B$ denoting the expectation of functions of the absolute base coordinate under $U_B$, the moments
+$\E_B X^2$ and $\E_B f(X)^2$ differ from their original values by
+$O(\Delta)$ since $L\le40$. The original ones are at least $1/3$
+and $1/2$ by the density bound and $v_j\le2$. The new ones also
+have absolute positive lower bounds since $f/s\le1/s$,
+$b\ge s\ge3/4$ and $f(x)\ge1-x$ up to $3/4$.
+Keeping the nonnegative extra variance from the center only
+decreases the gap, so
+\[
+ G(B)\le 2\log s-\log(3 \E_B X^2)-\log \E_B f(X)^2
+ \le G_0+O(\Delta).
+\]
+In the last inequality we dropped the nonnegative contributions
+from the potential and the other widths in $G_0$.
+Lemma~\ref{lem:plane}, invariance of total variation under taking a
+common independent product, and \eqref{eq:stabinitial} now give
+$\mathcal D(Z)\le C G_0$. This proves Theorem~\ref{th:stability}.
+
+\begin{remark}
+The choice $\theta_*=1$ in \eqref{eq:smallcenters} would not give the comparison of gaps. Consider the parallelogram $|y|\le1$, $|x-y|\le2$. On $0\le x<3$ its half-width is $f(x)=1-(x-1)_+/2$ and its center is $(x-1)_+/2$. Thus $|m''|=-f''$ there. The original gap is zero. The centered body has base normalizer $\int_0^3 f=2$, $\E X^2=5/3$ and $\E f(X)^2=3/4$ for the absolute base coordinate, giving gap $\log(16/15)>0$.
+\end{remark}
+
+\section{A common bend with unrestricted centers}\label{sec:bend}
+
+\begin{theorem}\label{th:bend}
+For $n\ge1$, $t\ge0$ and $0\le b_i\le1$ for $1\le i\le n$ consider an
+origin-symmetric convex body $K\subset\R\times\R^n$, of dimension $n+1$, given by
+\[
+ |x|\le t+1,\qquad |y_i-m_i(x)|\le1-b_i(|x|-t)_+ .
+\]
+Here $v_+=\max(v,0)$, and the centers $m_i$ are arbitrary odd functions compatible with convexity.
+Then $G(K)\ge0$ with equality precisely for parallelepipeds.
+\end{theorem}
+
+By Lemma~\ref{lem:edges} and a linear map, the theorem covers every origin-symmetric convex body in $\R\times\R^n$ whose interior sections over the first coordinate are parallelepipeds with half-widths that are constant up to a common distance from the middle and affine beyond it.
+
+\subsection{The maximum over centers}
+
+On the positive half write $z=(x-t)_+$. The functions $b_i z\pm m_i$
+are convex, so both are affine wherever $b_i z$ is affine.
+After subtracting a linear function, each center is therefore
+$\eta_i z$ with $|\eta_i|\le b_i$. Conversely these choices with odd
+extension are admissible. When $t=0$ the centers are linear.
+Constant widths give product intervals after shearing and may be
+omitted.
+
+Use expectation on the positive half-axis with density $h/p$, where
+\[
+ h=\prod_i(1-b_i z),\quad p=\int_0^{t+1}h,\qquad
+ Q=\E x^2,\quad S=\E z,\quad T=\E z^2,\quad U=\E[xz],\quad r=T-U^2/Q .
+\]
+Write $A(v)=1-2vS+v^2T$ and $A_i=A(b_i)$. In the full covariance
+the Schur complement after eliminating $x$ is
+$\operatorname{diag}(A_i/3)+r\eta\eta^\top$ by conditioning on $x$.
+Since $|K|=2^{n+1}p$ and $r\ge0$, the rank-one determinant formula
+shows $e^{-G(K)}$ is largest at $\eta_i^2=b_i^2$, strictly so in each
+nonconstant coordinate if $t>0$. Choose $\eta=b$ by reflection.
+The maximum is
+\begin{equation}\label{eq:bendmax}
+ R=\frac{3Q}{p^2}(1+3rB)\prod_i A_i,\qquad B=\sum_i b_i^2/A_i .
+\end{equation}
+The letters introduced in this section are used only here.
+
+For explicit evaluations put $h_0(z)=\prod_i(1-b_i z)$ on $[0,1]$
+and let $P,S_0,T_0,C_i$ be the integrals of $1,z,z^2,(1-b_i z)^2$
+respectively against $h_0(z)\,dz$. Thus
+\[
+ p=t+P,\quad pQ=J_0=t^3/3+t^2P+2tS_0+T_0,\quad
+ pA_i=t+C_i,\quad pT=T_0,\quad pU=tS_0+T_0.
+\]
+Substitution gives
+\begin{equation}\label{eq:bendexplicit}
+ \begin{aligned}
+ (t+P)^{n+3}R={}&3J_0\prod_i(t+C_i)\\
+ &+9t^2[(P+t/3)T_0-S_0^2]\sum_i b_i^2\prod_{j\ne i}(t+C_j).
+ \end{aligned}
+\end{equation}
+At $n=1$ with $b=b_1$, direct expansion yields
+\[
+ p^4(1-R)=b(1-b)^2
+ [t^3+(4-b)t^2/2+(5-2b)t/4+(2-b)/8].
+\]
+For $b=1$ and $t>0$ equality requires $|\eta_1|=1$. For the positive
+sign the body after shearing is $|y|\le1,\ |2x-y|\le2t+1$,
+a parallelogram. For $t=0$ it is a diamond after shearing.
+The case of no nonconstant widths is a sheared box.
+
+\subsection{All unit slopes}
+
+Suppose $n\ge2$ and all slopes are one. Here
+\[
+ P=\frac1{n+1},\quad S_0=\frac P{n+2},\quad
+ T_0=\frac{2P}{(n+2)(n+3)},\qquad C_i=\frac1{n+3}.
+\]
+Use $v=P/(t+P)\in(0,1]$, $d=2/(n+3)$ and
+$B_0=2n(n-1)/((n+2)(n+3))$. By \eqref{eq:bendexplicit},
+$R=(1-dv)^{n-1}H(v)$ where
+\[
+ \begin{aligned}
+ H(v)={}&1+\frac{4(n-1)v}{(n+2)(n+3)}+\frac{3n(n-1)v^2}{(n+2)^2}\\
+ &+\frac{B_0(n-1)}{n+2}\left(v^3-\frac{v^4}{2(n+3)}\right).
+ \end{aligned}
+\]
+Differentiation gives
+\[
+ \frac{R'(v)}{B_0(1-dv)^{n-2}(1-v)}
+ =-1+\left(2+\frac3{n+2}-\frac4{n+3}\right)v
+   +\frac{(n-1)v^2(2n+5-v)}{(n+2)(n+3)}
+\]
+on the open interval. The right side increases strictly.
+Thus $R$ first decreases and can only turn to increasing.
+At zero it is one and at one it is strictly less than one by
+Theorem~\ref{th:stability} at $t=0$, since the centers there are
+linear and at least two widths vary. This proves strictness.
+
+\subsection{Variation of the slopes}
+
+Proceed by induction on $n$. A zero slope is omitted and the case $t=0$
+is settled by Theorem~\ref{th:stability} since only linear centers
+occur. For fixed $n$ the maximum is attained after including $t=\infty$
+with $R=1$, since \eqref{eq:bendexplicit} tends uniformly to one there.
+Thus if some $R\ge1$ occurs at $n\ge2$ with all slopes positive,
+there is a maximizing vector with all slopes positive at $0<t<\infty$.
+Fix such a maximum.
+
+Write the full covariance with $x$ first as
+\[
+ M=\begin{pmatrix}
+ Q&U b^\top\\ U b&\operatorname{diag}(A_i/3)+Tbb^\top
+ \end{pmatrix}.
+\]
+Let $D(x)$ be the conditional mean of the squared Mahalanobis norm
+minus $n+3$. With column vector $w=(x,zb)$ this means
+\[
+ D(x)=w^\top M^{-1}w+\tfrac13\sum_i(M^{-1})_{i+1,i+1}(1-b_i z)^2-(n+3).
+\]
+We have $\E D=-2$. On $[0,t]$ it increases and on $[t,t+1]$ it is a
+strictly convex quadratic. We first show
+\begin{equation}\label{eq:bendnegative}
+ D(t)<0,\qquad D(t+S)<0 .
+\end{equation}
+
+Put $\theta=P/(P+t)$. Use $\E_+$ for the law conditional on $x>t$,
+thus on $[0,1]$ in $z$ with density $h_0/P$. Let $A_i^+=\E_+(1-b_i z)^2$.
+The quantities $u_i=\E_+[b_i z/(1-b_i z)]$ have sum at most one
+by integrating $-z h_0'(z)/P$. Also $1/A_i^+\le(1+u_i)^2$ by Jensen.
+Since $A_i=1-\theta+\theta A_i^+$,
+\[
+ \sum_i(1/A_i-1)\le\theta\sum_i(1/A_i^+-1)\le3\theta .
+\]
+We have $A_i^+\ge1/2$. Indeed under density proportional to $1-b_i z$
+alone the second moment of $1-b_i z$ is $(1+(1-b_i)^2)/2$ and the
+remaining factors increase it by monotone covariance. With $w_i=b_i z$
+and $c=\E_+ w_i^2/\E_+w_i$, Jensen under the weight $w_i$ gives
+$u_i\ge\E_+ w_i/(1-c)$, so $\E_+ w_i^2\le u_i/4$. Consequently
+\[
+ TB\le\theta\sum_i b_i^2\E_+z^2/A_i^+\le\theta/2.
+\]
+
+Let $J=1/(M^{-1})_{11}=Q-3BU^2/(1+3TB)$.
+We claim $J>t^2/[3(1-\theta)]$. The decreasing density under $\E_+$
+is a mixture of uniforms starting at zero by layer cake, giving
+$S^2/T\le3\theta/4$ by Cauchy. Its height is at most $1/P$, so
+$S\ge\theta P/2$ and $T\ge\theta P^2/3$ by filling from zero.
+With $w=3TB\le3\theta/2$, $U=tS+T$ and
+$Q=t^2(1+2\theta)/3+2tS+T$ we get
+\[
+ \begin{aligned}
+ &\frac{1+w}{\theta}\left(\frac J{t^2}-\frac1{3(1-\theta)}\right)\\
+ &\quad\ge \frac{(1+w)(1-2\theta)}{3(1-\theta)}
+    +\frac{\theta}{1-\theta}+\frac{\theta^2}{3(1-\theta)^2}-\frac{3w}4 .
+ \end{aligned}
+\]
+The right side decreases in $w$. At $w=3\theta/2$ multiply by
+$3(1-\theta)^2$ to get
+$1-15\theta/8+9\theta^2/4-3\theta^3/8
+ \ge1-15\theta(1-\theta)/8>0$.
+
+The lower diagonal block of $M^{-1}$ is
+$(\operatorname{diag}(A_i/3)+rbb^\top)^{-1}$, bounded above by
+$\operatorname{diag}(3/A_i)$. Thus
+$D(t)\le t^2/J+3\theta-3<0$. The quadratic $d(z)=D(t+z)$ on $[0,1]$
+satisfies
+\[
+ \E d(z)=\E D(x)+(1-\theta)\frac{2t^2}{3J}< -2+2(1-\theta)^2<0,
+\]
+since $z=0$ on the uniform part $[0,t]$. Jensen gives
+\eqref{eq:bendnegative}.
+
+\subsection{At most one interior slope}
+
+With the law and current vector fixed, for $0\le v<1$ put
+\[
+ F(v)=A(v)\E\left[D(x)\frac z{1-vz}\right]+2(S-vT)
+       -\frac{6r}{1+3rB}\frac{v(1-vS)}{A(v)} .
+\]
+Then $\partial_{b_i}\log R=-F(b_i)/A_i$. Indeed by
+$R=3^{n+1}\det M/p^2$ and the log determinant derivative, the change
+of unnormalized fiber weight contributes
+$-\E[D(x)z/(1-b_i z)]$. Varying only the conditional moments at fixed
+weight in \eqref{eq:bendmax} gives the other terms since
+$(v^2/A(v))'=2v(1-vS)/A(v)^2$. At $b_i=1$ this holds one-sidedly
+with the continuous value of $F(1)$ by cancellation with a factor
+in the density.
+
+Using $\E D=-2$ gives
+\[
+ \begin{aligned}
+ F'(v)&=\E\left[\frac{D(x)(z^2-2Sz+T)}{(1-vz)^2}\right]
+ -\frac{6r}{1+3rB}\frac{1-a_v^2}{(1-vS)^2(1+a_v^2)^2},\\
+ a_v&=\frac{v\sqrt{T-S^2}}{1-vS}.
+ \end{aligned}
+\]
+Here $0\le a_v<1$ for $0\le v<1$, since $S\le1/2$ by monotonicity
+and $T\le S$.
+
+If no slope is one, vary the endpoint $t+1$ to $t+L$ near $L=1$.
+Rescaling $x$ gives the same objective at $t/L$ and $L b_i$, admissible
+on both sides. The endpoint derivative of the logarithm is
+$h(t+1)D(t+1)/p$, so $D(t+1)=0$. Thus $F'<0$ by
+\eqref{eq:bendnegative} and strict convexity on the last interval.
+If some slope equals one, maximality gives $F(1)\le0$. Again
+$F'<0$ if $D(t+1)\le0$. Otherwise $d(z)$ has a unique crossing from
+negative to positive at $z_0>S$. Multiply the formula for $F'(v)$
+by $(1-vz_0)^2$. The first term becomes strictly increasing since
+$D(x)$ has the sign of $z-z_0$ and $z^2-2Sz+T>0$.
+The subtracted nonnegative term becomes nonincreasing since
+$(1-vz_0)/(1-vS)$ decreases, $a_v$ increases and
+$(1-a^2)/(1+a^2)^2$ decreases on $[0,1]$. Thus $F'(v)\ge0$
+forces $F'(w)>0$ for all $v<w<1$. Any interior root must have
+strictly negative derivative, or else $F(1)>0$.
+
+There is at most one such root. All interior slopes must equal it
+by stationarity. If there are two equal interior slopes $v$, change
+them to $v\pm\epsilon$. In the derivative of $\log R$ the terms
+through the common data of the two slopes cancel upon differentiating
+again at zero. The second derivative is $-2F'(v)/A(v)>0$, a
+contradiction. Thus only $n-1$ unit slopes and one $b\in(0,1)$
+remain to be checked.
+
+\subsection{Two polynomial calculations}\label{sec:polynomials}
+
+Put $u=nb/((n+1)(1-b))>0$, $y=t/P$ and set
+\[
+ D_0=1+u,\quad E_0=n+(n+1)u,\quad W=(n+1)(n+2)(n+3)D_0 .
+\]
+Then $b=(n+1)u/E_0$ and $P=D_0/E_0$. Under $\E_+$ the density is a
+mixture of the normalized densities proportional to $(1-z)^{n-1}$
+and $(1-z)^n$ with weights $1,u$ divided by $D_0$. Thus
+\[
+ s=\E_+ z=\frac{(n+3)(n+2+(n+1)u)}{W},\qquad
+ q=\E_+ z^2=\frac{2(n+3+(n+1)u)}{W}.
+\]
+Let $\lambda=2s-q$, $\mu=2bs-b^2 q$. Substitution in
+\eqref{eq:bendexplicit} gives
+\[
+ \begin{aligned}
+ R={}&\frac{(1-\lambda/(1+y))^{n-2}}{(1+y)^5}\mathcal N,\\
+ \mathcal N={}&(y^3+3y^2+6sy/P+3q/P^2)(1+y-\lambda)(1+y-\mu)\\
+ &+3y^2[(3+y)q-3s^2][(n-1)(1+y-\mu)+b^2(1+y-\lambda)] .
+ \end{aligned}
+\]
+Since $0<\lambda<1$, truncating the negative binomial series shows
+that $R<1$ follows from positivity of
+\[
+ h! W^h E_0^2D_0^2(1+y)^{h-5}
+ \left[(1+y)^5\sum_{i=0}^h
+ \frac{(n-2)^{\overline i}}{i!}
+ \left(\frac{\lambda}{1+y}\right)^i-\mathcal N\right],
+\]
+where the rising product starts at $n-2$ and its empty value is one.
+For $n=2,h=5$ expansion in $u,y$ gives 45 nonzero coefficients,
+all positive, including that of $u$. For $n=m+3,h=13$ expansion in
+$m,u,y$ gives 9828 nonzero coefficients, all positive, including
+the constant. To reproduce these integer checks use
+\[
+ \begin{aligned}
+ S_1&=Ws,\quad T_1=Wq,\quad c=E_0 b,\quad l=2S_1-T_1,\\
+ F_1&=(1+y)W-l,\qquad F_2=(1+y)WE_0^2-2cS_1 E_0+c^2T_1,\\
+ J_1&=(y^3+3y^2)WD_0^2+6S_1 E_0 D_0 y+3T_1 E_0^2,\\
+ N_1&=J_1 F_1F_2+
+ 3y^2[(3+y)T_1W-3S_1^2]D_0^2[(n-1)F_2+c^2 F_1].
+ \end{aligned}
+\]
+Then $N_1=W^3E_0^2D_0^2\mathcal N$. Multiply out
+\[
+ E_0^2 D_0^2\sum_{i=0}^h
+ \frac{h!}{i!}(n-2)^{\overline i} l^i [(1+y)W]^{h-i}
+ -h!(1+y)^{h-5}W^{h-3}N_1
+\]
+by adding the exponent vectors of monomials and collecting their
+integer coefficients. This proves strictness in the last case and
+completes the proof of Theorem~\ref{th:bend}.
+
+\section{Minkowski sums along a line}\label{sec:linesums}
+
+There is a second way to combine bodies whose chord centers vary.
+We add the chords along one common direction and use independent
+coordinates for their projections.
+
+By a convex body in a vector space we mean a compact convex set with nonempty interior in that space, and we take volume and covariance there. For a zero-dimensional base we use unit point mass, volume one and empty determinant one. We say that a body satisfies the sharp inequality with rigidity if $G\ge0$ for this body and $G=0$ only if it is a parallelepiped.
+
+\begin{theorem}\label{th:linesums}
+Let $V_1,\ldots,V_m$ be subspaces of a finite-dimensional real vector space that contain a common line
+$\R e$, and suppose that the quotients $V_i/\R e$ form a direct sum.
+Take origin-symmetric convex bodies $K_i$ of full relative dimension
+in these spaces and put $K=\sum_i K_i$. Choose linear complements $E_i$, so that
+$V_i=E_i\oplus\R e$, and let $B_i$ be the projection of $K_i$ onto $E_i$
+along $e$. Let $2p_i$ be the mean chord length in units of $e$ for the
+uniform law on $B_i$. These means are independent of the complements.
+Set $p=\sum_i p_i$ and $K_i^+=K_i+[-(p-p_i)e,(p-p_i)e]$. Then
+\[
+ G(K)\ge\sum_i G(K_i^+).
+\]
+In particular, if the inequality $G\ge0$ with equality only for
+parallelepipeds holds for each $K_i^+$, it holds for $K$.
+\end{theorem}
+
+\begin{proof}
+First consider a single body with chords
+$m(y)-h(y)\le z\le m(y)+h(y)$ over a symmetric base $B$ of dimension $d$.
+Here $m$ is odd, $h$ is even and $z$ is in units of $e$. Write $\E$ for
+uniform expectation over $B$ and normalize $\E h=1$ by rescaling
+vertically. Put
+\[
+ C=\E[h(y)yy^\top],\qquad
+ F=\E h^3+3\inf_{\ell}\E[h(y)(m(y)-\ell(y))^2]
+\]
+with the infimum over linear functionals. For this body we have
+\begin{equation}\label{eq:linesum}
+ e^{-G}=\frac{12^d\det C}{|B|^2}\,F,\qquad F\ge1 .
+\end{equation}
+Indeed in product coordinates the volume is $2|B|$, the covariance
+of the projection is $C$ and its Schur complement in the full covariance
+is $F/3$ by least squares and the conditional variance $h^2/3$.
+Jensen gives $\E h^3\ge1$. Equality $F=1$ requires and suffices
+that $h$ be constant and $m$ linear. Statements about chords hold on the
+interior by continuity and then determine the closed body. In dimension
+zero the base volume and empty determinant are one.
+
+Now rescale the common direction once so $p=1$. With independent
+uniform laws for $y_i$ on $B_i$, write $h_i,m_i$ for the half-length
+and center of the $i$-th summand and $\E h_i=p_i$. The projection of $K$
+is $\prod_i B_i$ because the projected decomposition is unique.
+Its half-length and center are $\sum_i h_i$ and $\sum_i m_i$.
+The corresponding functions for $K_i^+$ are $1+h_i-p_i$ and $m_i$.
+Write $C_i,F_i$ for their quantities in \eqref{eq:linesum}.
+
+For $K$ the projection covariance equals $\bigoplus_i C_i$. The off-diagonal
+blocks vanish by reflection and each diagonal block follows by
+averaging all other widths. The centered increments are independent,
+so
+\[
+ \E\left(\sum_i h_i\right)^3
+ =1+\sum_i\left(\E(1+h_i-p_i)^3-1\right).
+\]
+The least squares losses add since a linear functional splits across
+the direct sum, all mixed terms vanish by oddness in one variable
+and each diagonal weight integrates to $1+h_i-p_i$. Thus
+$F=1+\sum_i(F_i-1)$, giving the exact formula
+\[
+ G(K)-\sum_i G(K_i^+)
+ =\log\frac{\prod_i F_i}{1+\sum_i(F_i-1)}\ge0.
+\]
+Equality here means that at most one summand has nonconstant
+half-length or nonlinear center.
+
+Suppose $m\ge2$, the enlarged bodies satisfy the sharp inequality with
+rigidity, and $G(K)=0$. Every $K_i^+$ is then a parallelepiped with a
+nontrivial segment parallel to $e$ as a Minkowski summand. Thus $e$ is an
+edge direction. Indeed if no edge is parallel to $e$, a generic linear
+functional vanishing on $e$ is nonzero on all edge directions and
+exposes a single vertex. This contradicts the presence of the segment
+in the exposed face. The one-dimensional case is immediate. Thus
+$K_i^+$ has constant chord length and linear center over a parallelepiped.
+Removing the added length gives the same properties for $K_i$, and $K$
+is a parallelepiped after a shear. The converse follows by linear
+invariance. A single summand uses its own rigidity.
+\end{proof}
+
+\subsection{Planar components with different attachment lines}
+
+\begin{theorem}\label{th:trees}
+Take a finite tree. At each vertex $v$ take a separate plane $V_v$
+and a full-dimensional origin-symmetric planar convex body $K_v$
+in that plane. For each edge $vw$ choose nonzero vectors
+$a_{vw}\in V_v$, $a_{wv}\in V_w$ and take the quotient of the direct
+sum by the span of the differences $a_{vw}-a_{wv}$. Let $Z$ be the
+Minkowski sum of the bodies in the quotient. Then $G(Z)\ge0$ with
+equality exactly for parallelepipeds. The dimension of $Z$ is the number
+of vertices plus one.
+\end{theorem}
+\begin{proof}
+Cut any edge. First perform all identifications within the two
+subtrees. Inductively each original plane embeds in its subtree.
+The last identification uses one nonzero vector in each of two
+separate spaces, so both spaces inject in the final quotient and
+meet precisely along the identified line. The dimension is their
+sum minus one, proving the dimension assertion by induction.
+The partial sums have interior in the respective spaces since
+the component planes span them.
+
+Apply Theorem~\ref{th:linesums} along the identified line. Each
+new segment can be placed entirely in the corresponding endpoint
+plane, enlarging only the planar body there. Both enlarged bodies
+are still of the subtree form. Induction starting from
+Lemma~\ref{lem:plane} proves the result.
+\end{proof}
+
+For example, take a tree on $1,\ldots,d$ with $d\ge2$ and choose arbitrary
+origin-symmetric planar convex bodies in its coordinate edge planes.
+Their sum in $\R^d$ satisfies the sharp inequality with rigidity. Indeed build
+up the tree by adjoining leaves. Each new plane meets the preceding
+span along the axis of its old endpoint, contained in a previous
+plane. This realizes a tree of the stated type.
+
+The same argument works with higher-dimensional vertex bodies
+whenever each satisfies the sharp inequality with rigidity after
+arbitrary segment additions in its incident directions.
+For example, a body with centered nested fibers remains in the
+same class under segment addition along its base axis whenever
+the allowed profiles can be composed with $t\mapsto(t-s)_+$ for
+every $s\ge0$. This includes the nonincreasing concave radii in
+Proposition~\ref{prop:radial} for ellipsoidal fibers, since that
+composition preserves concavity and nonincrease.
+
+\subsection{A consequence for zonotopes}\label{sec:zonotopes}
+
+Let $Z=\sum_{i\in I}[-v_i,v_i]$ span dimension $d$. Write
+$r(A)=\dim\operatorname{span}\{v_i:i\in A\}$ and combine parallel
+segments after omitting zero vectors. Suppose $A,B$ partition $I$ with
+\[
+ 1\le r(A),r(B)<d,\qquad r(A)+r(B)\le d+1 .
+\]
+The sharp inequality with rigidity for $Z$ follows from the same property
+of at most two zonotopes in strictly smaller dimension. For a direct
+sum use linear invariance and additivity. Otherwise the spans meet
+in a line. Apply Theorem~\ref{th:linesums} to the two partial sums,
+adjoining one segment in this line on each side.
+
+Thus in a failure of smallest dimension among zonotopes every
+partition with at least two directions on each side must have
+$r(A)+r(B)\ge d+2$. Indeed if one side spans the space this follows
+already because the other has rank at least two. No singleton can
+split off as a direct factor either. These are the rank conditions
+for a 3-connected vector matroid. In particular at least $d+2$
+directions are necessary, since in dimension at least three one
+could otherwise separate two directions from the rest. In dimensions
+one and two the sharp inequality with rigidity holds for all origin-symmetric convex bodies.
+
+To recover the result for at most $d+1$ generators by induction,
+split off two nonparallel generators in dimension $d\ge3$.
+The remaining ones span dimension at most $d-1$.
+If the spans meet in a line their dimensions are $2$ and $d-1$,
+and the enlarged lists have at most three and $d$ generators
+respectively. In the direct sum case each list already has at
+most one more generator than its rank. Thus induction closes within
+the stated class.
+
+There is also a constructive description of one class covered by
+this argument. Start with a segment in a line and allow direct sums,
+parallel additions and invertible linear changes of coordinates.
+In a space $V$ one may also replace a generating vector $v$ by two
+vectors $u,w$ outside $V$ in one higher dimension with $u+w=v$.
+Every configuration so obtained satisfies the sharp inequality with
+rigidity for arbitrary positive lengths in its directions.
+Replacing a lone segment gives a parallelogram directly. Otherwise suppose the untouched vectors span $V$. Their span meets the
+new plane along $v$, so Theorem~\ref{th:linesums} restores a segment
+along $v$ on the old side and gives a planar body on the new side.
+Use induction for arbitrary lengths and Lemma~\ref{lem:plane}.
+Otherwise the untouched vectors span a complement to $v$ in $V$.
+The new sum is their direct product with the new parallelogram.
+The sharp inequality with rigidity for it follows from that for the old product with
+the segment of $v$. For rigidity, a factor of a product that is a
+parallelepiped is itself a parallelepiped, as is seen by exposing
+a vertex of the opposite factor.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{BB} T.~Bisztriczky and K.~B\"or\"oczky, \emph{About the centroid body and the ellipsoid of inertia}, Mathematika \textbf{48} (2001), no.~1--2, 1--13.
+\bibitem{FMS} M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing problem and functional Mahler's conjecture}, Indiana Univ. Math. J. \textbf{75} (2026), no.~3, 825--843. Numbers and pages are cited from \href{https://arxiv.org/abs/2406.07406v1}{arXiv:2406.07406v1}.
+\bibitem{Goel} D.~Goel, \emph{The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25664165}{doi:10.5281/zenodo.25664165}.
+\bibitem{GoelC} D.~Goel, \emph{Central Cube Sections Nearly Parallel to Every Edge Satisfy the Sharp Slicing Conjecture Strictly in Every Positive Codimension}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25670511}{doi:10.5281/zenodo.25670511}.
+\bibitem{Local} D.~Goel, \emph{The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25671062}{doi:10.5281/zenodo.25671062}.
+\bibitem{Kipp} C.~Kipp, \emph{Isotropic constants and regular polytopes}, Adv. Math. \textbf{476} (2025), 110361. Numbers are cited from \href{https://arxiv.org/abs/2407.01353v2}{arXiv:2407.01353v2}.
+\bibitem{MNT} M.~Madiman, P.~Nayar and T.~Tkocz, \emph{Sharp moment-entropy inequalities and capacity bounds for symmetric log-concave distributions}, IEEE Trans. Inform. Theory \textbf{67} (2021), no.~1, 81--94, \href{https://arxiv.org/abs/1811.00345v4}{arXiv:1811.00345v4}.
+\bibitem{Meckes} M.~W.~Meckes, \emph{Sylvester's problem for symmetric convex bodies and related problems}, Monatsh. Math. \textbf{145} (2005), no.~4, 307--319. Numbers are cited from the preprint \emph{On symmetric versions of Sylvester's problem}, \href{https://arxiv.org/abs/math/0305411v1}{arXiv:math/0305411v1}.
+\end{thebibliography}
+\end{document}
