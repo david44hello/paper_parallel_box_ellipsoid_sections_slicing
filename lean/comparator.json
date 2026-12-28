@@ -1,0 +1,22 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Fibers.slicing_boxes",
+    "Fibers.slicing_ellipsoids",
+    "Fibers.profile_comparison",
+    "Fibers.scaled_factors",
+    "Fibers.box_sections",
+    "Fibers.ellipsoid_sections",
+    "Fibers.moving_centers",
+    "Fibers.common_break",
+    "Fibers.common_line",
+    "Fibers.planar_tree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

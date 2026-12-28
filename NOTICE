@@ -1,0 +1,91 @@
+Third-party notices for the Lean formalization
+
+These source files were shortened to the required declarations, with adjusted imports and module names for Lean 4.37.1. The Brunn–Minkowski proof also covers measurable sets contained in an ambient measurable set. Original licenses and credits apply.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Adjacent.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Adjacent.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Extensions.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Extensions.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Faces.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Faces.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Grid.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Grid.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Main.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Main.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Mesh.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Mesh.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Orders.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Orders.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Parity.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Parity.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Redundant.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Redundant.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Simplex.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Simplex.lean
+Apache-2.0, see licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brunn/PDEFoundation/Ambient/Basic.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/Ambient/Basic.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+Apache-2.0, see licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Radial/PaperLib/Geometry/IsotropicConvex/BallBody.lean
+https://github.com/google-deepmind/formal-papers/blob/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7/PaperLib/Geometry/IsotropicConvex/BallBody.lean
+Apache-2.0, see licenses/LICENSE.paperlib.
+
+lean/CubeLocal/Radial/TauCeti/Analysis/Convex/LogConcave.lean
+https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/Convex/LogConcave.lean
+Apache-2.0, see licenses/LICENSE.tauceti.
+
+lean/CubeLocal/Radial/TauCeti/MeasureTheory/Constructions/HaarToSphere.lean
+https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Constructions/HaarToSphere.lean
+Apache-2.0, see licenses/LICENSE.tauceti.
+
+lean/CubeLocal/Radial/TauCeti/MeasureTheory/Integral/Dilation.lean
+https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Integral/Dilation.lean
+Apache-2.0, see licenses/LICENSE.tauceti.
