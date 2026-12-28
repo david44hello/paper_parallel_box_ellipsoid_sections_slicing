@@ -1,9 +1,9 @@
 # No Symmetric Convex Body with Parallel Box or Ellipsoid Sections Centered on a Line Beats the Cube's Isotropic Constant
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-27)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/WGMJR.PRZQR  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25675608  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25707035  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25675607
 
 ## Abstract
@@ -18,12 +18,14 @@ All 10 compared statements covering all 7 main theorems are proved unconditional
 
 ## Contents
 
-- `paper/parallel_box_ellipsoid_sections_slicing_v1.pdf`: the paper (v1, 22 pages).
-- `paper/parallel_box_ellipsoid_sections_slicing_v1.tex`: its LaTeX source.
+- `paper/parallel_box_ellipsoid_sections_slicing_v2.pdf`: the paper (v2, 22 pages).
+- `paper/parallel_box_ellipsoid_sections_slicing_v2.tex`: its LaTeX source.
 - `lean/`: Lean 4 formalization of the paper's theorems ([proof overview](lean/README.md)).
 - `NOTICE`: third-party sources and license notices for adapted Lean modules.
 - `LICENSE`: repository license terms (All rights reserved for the paper and new proof files; third-party files retain their original licenses).
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -34,8 +36,8 @@ All 10 compared statements covering all 7 main theorems are proved unconditional
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 04:55:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981793** (`2026-12-27 05:11:33 UTC`)
-- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](timestamps/v1-lean/SHA256SUMS.txt) (432 files in `lean/`) | RFC 3161 (DigiCert): `2026-12-28 05:54:05 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (calendar confirmation pending)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_parallel_box_ellipsoid_sections_slicing/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_parallel_box_ellipsoid_sections_slicing/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 04:55:20 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981793** (`2026-12-27 05:11:33 UTC`)
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_parallel_box_ellipsoid_sections_slicing/blob/main/timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_parallel_box_ellipsoid_sections_slicing/blob/main/timestamps/v1-lean/SHA256SUMS.txt) (432 files in `lean/`) | RFC 3161 (DigiCert): `2026-12-28 05:54:05 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (calendar confirmation pending)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
