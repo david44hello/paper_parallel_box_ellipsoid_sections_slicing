@@ -1,0 +1,163 @@
+version: v0.4
+project:
+  name: Sharp slicing for box and ellipsoid sections, moving centers and sums along a line
+  description: >-
+    We prove sharp isotropic constant bounds with rigidity for origin-symmetric
+    convex bodies of dimension at least two with collinear centers and
+    parallelepiped sections almost everywhere or ellipsoid sections throughout
+    the interior (Theorem 1.1(a,b)). A body is compact and convex with nonempty
+    interior. A matrix tail comparison (Theorem 2.1) yields a scaled factor
+    inequality (Theorem 4.1) and weighted bounds for the same two section
+    classes with convex nondecreasing axial potential (Corollary 4.3 and
+    Proposition 4.4). Theorem 5.1 gives total variation stability for moving
+    boxes with compatible odd centers. Theorem 6.1 treats uniform symmetric
+    bodies with half-widths constant up to a common bend and affine thereafter.
+    Theorem 7.1 compares sums along a common line. Theorem 7.2 treats
+    origin-symmetric planar convex bodies joined along a finite tree.
+  authors: [Dave Goel]
+  license: All rights reserved
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.PR]
+  msc2020: [52A23, 52A40, 60E15, 94A17]
+sources:
+- title: "No Symmetric Convex Body with Parallel Box or Ellipsoid Sections Centered on a Line Beats the Cube's Isotropic Constant"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25675607"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25675607
+  relationship: formalizes
+  note: "Version 1, December 27, 2026, DOI 10.5281/zenodo.25675608."
+related_formalizations:
+- id: "https://github.com/david44hello/paper_cube_local_maximizer_isotropic_constant/commit/ad3f222d02c1da2b48f3ed5341fbfd38b2b730a1"
+  relationship: builds-on
+  note: "The included CubeLocal modules supply the local estimate for the planar proof."
+- id: "https://github.com/sarimsarfraz/log-rank/commit/b237825eaf188a7d6307686c26705a9b7a9623ff"
+  relationship: builds-on
+  note: "Selected declarations at b237825eaf188a7d6307686c26705a9b7a9623ff in CubeLocal/Brouwer/ under Apache-2.0. See NOTICE and licenses/LICENSE.logrank."
+- id: "https://github.com/mathschaeffner/EllipticRegularityLean/commit/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002"
+  relationship: builds-on
+  note: "Selected declarations at 1e29da02bcc6e3c2359a5b8e0559e76d02ec4002 in CubeLocal/Brunn/ under Apache-2.0. See NOTICE and licenses/LICENSE.elliptic."
+- id: "https://github.com/google-deepmind/formal-papers/commit/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7"
+  relationship: builds-on
+  note: "Selected declarations at da9b15ab8c9721efc19d9b9763e6ece65ddc7db7 in CubeLocal/Radial/PaperLib/ under Apache-2.0. See NOTICE and licenses/LICENSE.paperlib."
+- id: "https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  relationship: builds-on
+  note: "Selected declarations at 8da081f38942c3b2b4930ac863f772106d6ef9d8 in CubeLocal/Radial/TauCeti/ under Apache-2.0. See NOTICE and licenses/LICENSE.tauceti."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Sharp slicing for box and ellipsoid sections, moving centers and sums along a line
+  abstract: >-
+    For origin-symmetric convex bodies in dimension d+1 with d positive
+    and parallel sections centered on one line, parallelepiped sections at
+    almost every interior height give the sharp cube bound on the isotropic
+    constant. Ellipsoid sections at every interior height give the sharp
+    cylinder bound. We prove the equality cases and entropy versions with
+    convex nondecreasing axial potentials. For positive normalized concave
+    nonincreasing half-widths, convex nondecreasing V with V(0) = 0, finite axial
+    mass and compatible odd centers, total variation distance to uniform laws
+    on centered parallelepipeds is controlled by the gap after setting the
+    centers to zero, and by the moving gap under relative curvature control.
+    The sharp bound with rigidity holds for uniform symmetric convex bodies
+    with half-widths 1 − bᵢ max(abs(x) − t, 0) for abs(x) ≤ t+1, where
+    t ≥ 0 and 0 ≤ bᵢ ≤ 1, and all compatible odd centers. The gap in dimension n is twice the differential entropy minus n log 12 minus the logarithm of the covariance determinant. We also treat
+    Minkowski sums along a common line and trees of origin-symmetric planar
+    convex bodies attached by nonzero vectors.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    Both parts of Theorem 1.1, Theorems 2.1, 4.1, 5.1, 6.1, 7.1 and 7.2,
+    Corollary 4.3 and Proposition 4.4. The additional propositions and
+    lemmas in the library are outside this comparison. No outside
+    mathematical results are assumed.
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The block laws are written as joint densities in independent coordinate
+    slots. The curvature condition uses the equivalent concavity formulation
+    in the paper. The line sum uses direct-sum coordinates and the tree
+    quotient uses a surjection with the specified kernel. For the planar
+    stability step the Lean proof uses the included local result and a
+    polygonal deformation. The paper gives a separate proof of local stability.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Fibers
+  statements:
+  - source: >-
+      Theorem 1.1(a). For an origin-symmetric convex body of dimension d+1, d ≥ 1, with parallelepiped sections at almost every interior height and collinear centers, the isotropic constant is at most 1/√12, with equality exactly for parallelepipeds.
+    lean: Fibers.slicing_boxes
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 1.1(b). For an origin-symmetric convex body of dimension d+1, d ≥ 1, with ellipsoid sections at every interior height and collinear centers, the isotropic constant is at most that of the cylinder over the unit d-ball. Equality holds exactly for linear images of that cylinder. The upper bound is below 1/√12 when d ≥ 2.
+    lean: Fibers.slicing_ellipsoids
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 2.1. Take a positive density h, real potential V and positive definite matrix M of positive order, all locally absolutely continuous on [0,L) with 0 < L ≤ ∞. Assume integrability of h times 1 + abs(V) + trace M and the four inequalities in Section 2. With p(0) the mass of h and E the average under h/p(0), the second moment is finite and 3 E(t²) det(E M) ≤ p(0)² exp(2 E V). Equality is characterized by a finite endpoint, constant V, zero pointwise deficit and, after one fixed congruence, the constant or single taper form of M.
+    lean: Fibers.profile_comparison
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 4.1. On [0,L) with 0 < L ≤ ∞, take positive concave nonincreasing scales equal to one at zero and convex nondecreasing V with V(0) = 0. Assume finite axial mass. For a nonempty finite list of independent centered factors of positive dimension with densities, finite entropy and finite positive definite covariance, independent of the axis, the joint gap dominates the sum of the factor gaps. Equality holds exactly for a finite endpoint, constant potential and constant scales except possibly one scalar linear taper to zero. Scalar factors uniform on [−1,1] give nonnegative gap and the uniform product of intervals or diamond product at zero gap.
+    lean: Fibers.scaled_factors
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Corollary 4.3. For an origin-symmetric convex body of dimension d+1, d ≥ 1, projecting onto [−L,L], with parallelepiped sections at almost every interior height and collinear centers, a convex nondecreasing potential on [0,L) gives nonnegative weighted gap. Zero gap is equivalent to constant potential there and a parallelepiped.
+    lean: Fibers.box_sections
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 4.4. For an origin-symmetric convex body of dimension d+1, d ≥ 1, projecting onto [−L,L], with ellipsoid sections throughout the interior and collinear centers, and a convex nondecreasing potential on [0,L), the gap is at least the d-ball gap, positive for d ≥ 2. Equality holds precisely for constant potential and, after shear, constant sections or a diamond in fiber dimension one.
+    lean: Fibers.ellipsoid_sections
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 5.1. In positive fiber dimension on [0,L) with 0 < L ≤ ∞, assume positive concave nonincreasing half-widths equal to one at zero, convex nondecreasing V with V(0) = 0, finite axial mass and compatible odd centers. Total variation distance to uniform laws on centered parallelepipeds is at most C times the centered gap. If θ times each half-width plus and minus its center are concave on (0,L) for the absolute positive threshold θ, the moving gap is at least half the centered gap and the distance is at most 2C times the moving gap. Zero moving gap then characterizes linear centers, finite L, constant potential and constant half-widths except possibly one linear taper to zero.
+    lean: Fibers.moving_centers
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 6.1. In positive fiber dimension, for a uniform origin-symmetric convex body with compatible odd centers and half-widths 1 − bᵢ max(abs(x) − t, 0) on abs(x) ≤ t+1, with t ≥ 0 and 0 ≤ bᵢ ≤ 1, the gap is nonnegative with equality exactly for parallelepipeds.
+    lean: Fibers.common_break
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 7.1. For a nonempty finite family of origin-symmetric convex bodies in spaces sharing a line with independent quotients, mean chord lengths along the line are independent of complements. The gap of the sum is at least the sum of the gaps after adjoining to each summand a segment whose length is the sum of the other mean chord lengths. The sharp bound with rigidity transfers from the enlarged bodies.
+    lean: Fibers.common_line
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 7.2. Take a finite tree of origin-symmetric planar convex bodies with a nonzero vector at each end of each edge. The quotient by exactly the span of the edge differences has dimension equal to the number of vertices plus one. The sum in that quotient satisfies the sharp bound with equality exactly for parallelepipeds.
+    lean: Fibers.planar_tree
+    module: RegistryChallenge
+    status: proved
